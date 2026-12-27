@@ -10,6 +10,7 @@ The interface is in Korean.
 
 - Search by wine, producer, or region, in Korean or the original language
 - Jump from a wine to its region or vineyard on the globe
+- Read about each wine: grape blend by vintage, aging, and what sets it apart, with sources
 - Compare critic scores by vintage, and read about grapes and producers
 - Open Wine-Searcher to check prices for a wine, by vintage or across all vintages
 - Browse wines by country, type, or region
@@ -41,6 +42,7 @@ Then open http://localhost:8000. Opening `index.html` directly will not load the
 - **US vineyards and some German and Austrian vineyards:** © OpenStreetMap contributors (ODbL)
 - **Argentina:** geoBoundaries
 - **Base map:** Natural Earth, NASA Blue Marble, GeoNames
+- **Wine descriptions:** winery sites, technical sheets, importers, retailers, and wine publications, linked on each wine
 - **Critic scores:** publicly listed values from Millesima, Wine.com, Bordoverview, and other sites
 
 Boundaries are simplified and for reference only. They are not legal boundaries, and some locations are approximate.

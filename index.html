@@ -62,7 +62,7 @@ h1{font:700 27px/1.2 "Gowun Batang","Nanum Myeongjo",serif;margin:0 0 12px}
 #orig{color:var(--soft);overflow-wrap:anywhere}
 #kind{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:4px;font-size:14px;font-weight:600;background:#6b2540}
 #info dl{margin:12px 0 0;display:grid;grid-template-columns:62px 1fr;gap:6px 10px;font-size:15px}
-#info dt{color:var(--soft)}#info dd{margin:0}
+#info dt{color:var(--soft)}#info dd{margin:0}#info .wd dd{white-space:pre-line}#info p.s{overflow-wrap:anywhere}
 #ys{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
 #ys button{min-width:54px;min-height:38px;border-radius:5px;background:#46192b;font-weight:600;font-size:15px;padding:4px 10px}
 #ys button small{font-weight:400;display:block;font-size:13px;line-height:1.1}
@@ -115,7 +115,7 @@ h1{font:700 27px/1.2 "Gowun Batang","Nanum Myeongjo",serif;margin:0 0 12px}
 <div id="flt"><select id="fc" aria-label="국가"></select><select id="ft" aria-label="타입"></select><button id="fn" hidden></button></div>
 <div id="jump" aria-label="바로 가기"></div>
 <div id="list"></div>
-<details id="src"><summary>자료 출처와 정확도</summary><p>프랑스 아펠라시옹·크뤼·리외디: INAO 필지 구획(라이선스 우베르트), 지도용으로 단순화. 그 밖의 EU 산지: Candiago 외(2022) EU 와인 PDO 목록(CC BY 4.0), 시·군 경계 기준이라 실제 포도밭보다 넓습니다. 미국: UC Davis AVA 프로젝트(CC0), 소노마 카운티는 미국 인구조사국 경계. 미국에는 공식 밭 등급이나 밭 경계 목록이 없어, 미국의 밭은 OpenStreetMap에 이름과 함께 그려진 곳만 표시했습니다(© OpenStreetMap 기여자, ODbL). 카드의 ‘이름난 밭’은 널리 알려진 이름을 적은 것으로 공식 목록이 아닙니다. 남아프리카공화국: VinPro WO 산지 경계. 호주: Wine Australia(CC BY 4.0). 바롤로·바르바레스코 MGA, 뉴질랜드, 칠레, 프랑켄: ArcGIS Online 공개 레이어. 독일·오스트리아의 일부 밭과 모젤 밭 위치: © OpenStreetMap 기여자(ODbL). 아르헨티나: geoBoundaries 행정구역. 바탕 지도: Natural Earth, NASA Blue Marble, GeoNames 도시. ‘위치점’으로 표시된 곳은 공개 경계가 없어 대략적인 위치만 찍었습니다. 법적 경계가 아닌 참고용 지도입니다. 평론가 점수는 Millesima, Wine.com, Bordoverview 등에 공개된 값이며, 95-97 같은 범위는 병입 전 시음 점수입니다. 와인서처 링크는 와인 이름과 빈티지로 만든 검색 주소라서, 이름이 비슷한 다른 와인이 먼저 나올 수 있습니다.</p></details>
+<details id="src"><summary>자료 출처와 정확도</summary><p>프랑스 아펠라시옹·크뤼·리외디: INAO 필지 구획(라이선스 우베르트), 지도용으로 단순화. 그 밖의 EU 산지: Candiago 외(2022) EU 와인 PDO 목록(CC BY 4.0), 시·군 경계 기준이라 실제 포도밭보다 넓습니다. 미국: UC Davis AVA 프로젝트(CC0), 소노마 카운티는 미국 인구조사국 경계. 미국에는 공식 밭 등급이나 밭 경계 목록이 없어, 미국의 밭은 OpenStreetMap에 이름과 함께 그려진 곳만 표시했습니다(© OpenStreetMap 기여자, ODbL). 카드의 ‘이름난 밭’은 널리 알려진 이름을 적은 것으로 공식 목록이 아닙니다. 남아프리카공화국: VinPro WO 산지 경계. 호주: Wine Australia(CC BY 4.0). 바롤로·바르바레스코 MGA, 뉴질랜드, 칠레, 프랑켄: ArcGIS Online 공개 레이어. 독일·오스트리아의 일부 밭과 모젤 밭 위치: © OpenStreetMap 기여자(ODbL). 아르헨티나: geoBoundaries 행정구역. 바탕 지도: Natural Earth, NASA Blue Marble, GeoNames 도시. ‘위치점’으로 표시된 곳은 공개 경계가 없어 대략적인 위치만 찍었습니다. 법적 경계가 아닌 참고용 지도입니다. 평론가 점수는 Millesima, Wine.com, Bordoverview 등에 공개된 값이며, 95-97 같은 범위는 병입 전 시음 점수입니다. 와인서처 링크는 와인 이름과 빈티지로 만든 검색 주소라서, 이름이 비슷한 다른 와인이 먼저 나올 수 있습니다. 와인 설명은 와이너리 공식 사이트, 기술시트, 수입사, 판매처와 전문지 자료를 정리한 것으로, 카드마다 출처를 적었습니다. 괄호 안 연도는 자료의 빈티지이며, 비율은 출처에 적힌 숫자 그대로라 합계가 100%가 아닐 수 있습니다.</p></details>
 </aside>
 <main id="stage"><canvas id="stars" aria-hidden="true"></canvas><div id="map" aria-label="와인 산지 지구본"></div>
 <div id="load" role="status">지구본을 불러오는 중</div>
@@ -237,9 +237,14 @@ const pickWine=(w,vi=0,fly=true)=>{const n=K[w.node],v=w.v[vi],p=PR[w.p];if(fly|
  {const mk=(t,u)=>{const a=el('a','',t);a.href='https://www.wine-searcher.com/find/'+w.l+u;a.target='_blank';a.rel='noopener';return a};$('ws').replaceChildren(...(v.y?[mk(`와인서처에서 ${v.y} 빈티지 가격 보기 ↗`,'/'+v.y),mk('모든 빈티지 평균 가격 보기 ↗','')]:[mk('와인서처에서 평균 가격 보기 ↗','')]),...(v.ml&&v.ml!=750?[el('p','s',`이 상품은 ${v.ml}ml입니다. 와인서처 평균 가격은 750ml 기준입니다.`)]:[]))}
  $('sc').replaceChildren(...(v.c||[]).map((x,i)=>{if(!x)return null;const d=el('div');d.append(el('b','',x),CR[i]);return d}).filter(Boolean));
  const none=!v.c&&!v.q;
- $('dl').replaceChildren(...[['점수',none?'이 빈티지의 공개된 평론가 점수를 찾지 못했습니다.':''],['그 밖의 점수',ab(v.q)],['다른 빈티지',ab(v.r)],['해의 평가',v.w?[v.w[0]&&'Wine Spectator '+v.w[0],v.w[1]&&'2025 차트 '+v.w[1]].filter(Boolean).join(', ')+(v.z?` (${v.z})`:''):''],['품종',w.g],['위치',w.m||({gc:'밭 경계',pc:'밭 경계',lieu:'밭 경계',vineyard:'밭 경계'}[n.t]||'산지 경계')+'로 표시']].filter(r=>r[1]).flatMap(r=>[el('dt','',r[0]),el('dd','',r[1])]));
+ $('dl').replaceChildren(...[['점수',none?'이 빈티지의 공개된 평론가 점수를 찾지 못했습니다.':''],['그 밖의 점수',ab(v.q)],['다른 빈티지',ab(v.r)],['해의 평가',v.w?[v.w[0]&&'Wine Spectator '+v.w[0],v.w[1]&&'2025 차트 '+v.w[1]].filter(Boolean).join(', ')+(v.z?` (${v.z})`:''):''],['품종',w.d.g?'':w.g],['위치',w.m||({gc:'밭 경계',pc:'밭 경계',lieu:'밭 경계',vineyard:'밭 경계'}[n.t]||'산지 경계')+'로 표시']].filter(r=>r[1]).flatMap(r=>[el('dt','',r[0]),el('dd','',r[1])]));
  if(v.u&&/^http/.test(v.u)){const d=el('dd');d.append(link(v.u));$('dl').append(el('dt','','점수 출처'),d)}
- $('sub').replaceChildren();const m=[el('h3','',p.k),el('p','s',[p.o,p.l].filter(Boolean).join(' · '))];for(const t of[p.h,p.s])if(t)m.push(el('p','',t));if(p.f)m.push(el('p','s','설립·소유: '+p.f));
+ $('sub').replaceChildren();const D=w.d,m=[el('h3','','와인 설명')];
+ if(D.n)m.push(el('p','',D.n));
+ {const rs=[['품종',v.g||D.g],['숙성',D.a]].filter(r=>r[1]);if(rs.length){const dl=el('dl','wd');dl.append(...rs.flatMap(r=>[el('dt','',r[0]),el('dd','',r[1])]));m.push(dl)}}
+ if(v.o)m.push(el('p','s','품종 비율은 다른 빈티지의 자료입니다. 선택한 빈티지와 다를 수 있습니다.'));
+ if(!D.k)m.push(el('p','s','이 와인의 공개된 자료를 찾지 못했습니다.'));else{const q=el('p','s','설명 출처: '+D.k+(D.u?' · ':''));(D.u||[]).forEach((u,i)=>q.append(i?', ':'',link(u)));m.push(q)}
+ m.push(el('h3','',p.k),el('p','s',[p.o,p.l].filter(Boolean).join(' · ')));for(const t of[p.h,p.s])if(t)m.push(el('p','',t));if(p.f)m.push(el('p','s','설립·소유: '+p.f));
  if(p.e)m.push(el('p','s',p.e==2?'생산자 설명은 대부분 일반 지식이라 공식 자료와 대조가 필요합니다.':'생산자 설명 일부는 일반 지식으로 보완했습니다.'));
  if(p.u.length){const q=el('p','s','참고: ');p.u.forEach((u,i)=>q.append(i?', ':'',link(u)));m.push(q)}
  const o=WN.filter(x=>x.p==w.p&&x!=w);if(o.length){m.push(el('h3','',`같은 생산자의 취급 와인 ${o.length}`));m.push(wl(o.slice(0,12)))}
