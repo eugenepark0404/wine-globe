@@ -34,10 +34,11 @@ Then open http://localhost:8000. Opening `index.html` directly will not load the
 
 - **France:** INAO parcel boundaries (Licence Ouverte)
 - **Other EU regions:** Candiago et al. (2022), EU wine PDO dataset (CC BY 4.0)
-- **United States:** UC Davis AVA Project (CC0)
+- **United States:** UC Davis AVA Project (CC0), US Census Bureau (Sonoma County)
+- **South Africa:** VinPro Wine of Origin boundaries
 - **Australia:** Wine Australia (CC BY 4.0)
 - **Barolo and Barbaresco MGAs, New Zealand, Chile, Franken:** public ArcGIS Online layers
-- **Some German and Austrian vineyards:** © OpenStreetMap contributors (ODbL)
+- **US vineyards and some German and Austrian vineyards:** © OpenStreetMap contributors (ODbL)
 - **Argentina:** geoBoundaries
 - **Base map:** Natural Earth, NASA Blue Marble, GeoNames
 - **Critic scores:** publicly listed values from Millesima, Wine.com, Bordoverview, and other sites
