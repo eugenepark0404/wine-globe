@@ -1,0 +1,46 @@
+# Kooksoondang Wine Region Globe
+
+An interactive 3D globe for exploring the wines carried by Kooksoondang (국순당) and the regions and vineyards they come from. It was created to help improve wine sales skills and product knowledge at Kooksoondang.
+
+**Open the globe: https://eugenepark0404.github.io/wine-globe/**
+
+The interface is in Korean.
+
+## Features
+
+- Search by wine, producer, or region, in Korean or the original language
+- Jump from a wine to its region or vineyard on the globe
+- Compare critic scores by vintage, and read about grapes and producers
+- Browse wines by country, type, or region
+- Reopen maps you have already viewed without an internet connection
+
+## Install on your phone
+
+- **iPhone:** open the link in Safari, then tap **Share → Add to Home Screen**.
+- **Android:** open the link in Chrome, then choose **Add to Home screen** from the menu.
+
+## Run locally
+
+The site is static and needs no build step. From the repository folder, run:
+
+```sh
+python -m http.server 8000
+```
+
+Then open http://localhost:8000. Opening `index.html` directly will not load the map.
+
+## Data sources
+
+- **France:** INAO parcel boundaries (Licence Ouverte)
+- **Other EU regions:** Candiago et al. (2022), EU wine PDO dataset (CC BY 4.0)
+- **United States:** UC Davis AVA Project (CC0)
+- **Australia:** Wine Australia (CC BY 4.0)
+- **Barolo and Barbaresco MGAs, New Zealand, Chile, Franken:** public ArcGIS Online layers
+- **Some German and Austrian vineyards:** © OpenStreetMap contributors (ODbL)
+- **Argentina:** geoBoundaries
+- **Base map:** Natural Earth, NASA Blue Marble, GeoNames
+- **Critic scores:** publicly listed values from Millesima, Wine.com, Bordoverview, and other sites
+
+Boundaries are simplified and for reference only. They are not legal boundaries, and some locations are approximate.
+
+Built with [MapLibre GL JS](https://maplibre.org/).
