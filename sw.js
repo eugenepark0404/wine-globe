@@ -1,5 +1,5 @@
 // 한 번 연 지도는 인터넷이 끊겨도 열리게 저장합니다. 연결되어 있으면 항상 최신 파일을 씁니다.
-const C='wine-globe-v3';
+const C='wine-globe-v3-1';
 const CORE=['./','manifest.webmanifest','icon-180.png','icon-192.png','nodes.json','groups.json','geo-c.json','geo-r.json','wines.json','producers.json','base.json','tiles/0-0-0.jpg'];
 const CDN=['cdn.jsdelivr.net','fonts.googleapis.com','fonts.gstatic.com'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())));
