@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>국순당 와인 산지 지구본</title>
+<meta name="claude:search" content="구글어스처럼 돌리고 확대하는 3D 지구본에서 국순당 취급 와인 717개 상품을 검색하면 그 와인의 산지나 밭으로 이동하고, 빈티지별 평론가 점수와 생산자, 품종 정보를 보여 주는 와인 지도입니다. 국순당이 취급하는 산지와 밭만 지도에 표시합니다. Wine list globe, wine region map, wine atlas.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#14090e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="와인 지구본">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#14090e;--panel:#2b0f1b;--deep:#1f0a13;--ink:#f8eee8;--soft:#d3b7b4;--line:#573041;--hot:#ff7d6b;--leaf:#b9cf7a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{display:grid;grid-template-columns:348px minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:100%}
+#side{background:var(--panel);display:flex;flex-direction:column;height:100%;z-index:3}
+#side header{padding:20px 20px 12px}
+h1{font:700 27px/1.2 "Gowun Batang","Nanum Myeongjo",serif;margin:0 0 12px}
+#q{width:100%;height:46px;border-radius:6px;border:1px solid var(--line);background:var(--deep);padding:0 14px;font-size:16px}
+#q::placeholder{color:#b1908f}
+#tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 20px 10px;border-radius:6px;background:var(--deep);padding:3px}
+#tabs button{height:40px;border-radius:5px;color:var(--soft);font-weight:600;font-size:15px}
+#tabs [aria-selected=true]{background:#7d2745;color:#fff}
+#flt{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 10px}
+#flt[hidden]{display:none}
+#flt select{flex:1;height:42px;border-radius:6px;border:1px solid var(--line);background:var(--deep);color:inherit;font:inherit;font-size:15px;padding:0 8px}
+#fn{width:100%;min-height:40px;border-radius:6px;background:#7d2745;font-size:14px;padding:6px 10px}
+#list h3{font-size:14px;font-weight:600;color:var(--soft);margin:14px 12px 4px}
+#jump[hidden]{display:none}#jump{display:flex;gap:6px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:none}
+#jump button{flex:none;min-height:36px;padding:0 12px;border-radius:18px;background:#46192b;font-size:14px}
+#jump button:hover{background:#6b2540}
+#list{flex:1;overflow:auto;padding:0 8px 16px;border-top:1px solid var(--line)}
+.row{display:flex;align-items:center}
+.row .tg{width:36px;height:40px;flex:none;color:var(--soft);font-size:13px}
+.row .nm{flex:1;text-align:left;min-height:40px;padding:5px 8px 5px 2px;border-radius:5px;line-height:1.3}
+.row .nm:hover{background:#3b1626}
+.row.on>.nm{background:#6b2540}
+.nm small{display:block;color:var(--soft);font-size:13px}
+.nm i{font-style:normal;color:var(--soft);font-size:13px;margin-left:6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.kids{margin-left:15px}
+#stage{position:relative;height:100%;background:radial-gradient(circle at 50% 50%,#4a2433 0,#251019 38%,var(--bg) 70%)}
+#stars{position:absolute;inset:0;width:100%;height:100%}
+#map{position:absolute;inset:0}
+.maplibregl-ctrl-attrib,.maplibregl-ctrl-logo{display:none!important}
+#info{position:absolute;right:16px;top:16px;width:min(364px,calc(100% - 32px));max-height:calc(100% - 110px);overflow:auto;background:var(--panel);border-radius:8px;padding:18px 18px 16px;box-shadow:0 12px 34px #0008;z-index:2}
+#info[hidden]{display:none}
+#crumb{font-size:13px;color:var(--soft);padding-right:36px}
+#crumb button{padding:2px 0;text-decoration:underline;text-underline-offset:3px;color:var(--soft)}
+#info h2{font:700 25px/1.2 "Gowun Batang","Nanum Myeongjo",serif;margin:6px 0 2px;overflow-wrap:anywhere}
+#orig{color:var(--soft);overflow-wrap:anywhere}
+#kind{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:4px;font-size:14px;font-weight:600;background:#6b2540}
+#info dl{margin:12px 0 0;display:grid;grid-template-columns:62px 1fr;gap:6px 10px;font-size:15px}
+#info dt{color:var(--soft)}#info dd{margin:0}
+#ys{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+#ys button{min-width:54px;min-height:38px;border-radius:5px;background:#46192b;font-weight:600;font-size:15px;padding:4px 10px}
+#ys button small{font-weight:400;display:block;font-size:13px;line-height:1.1}
+#ys [aria-pressed=true]{background:#f8eee8;color:#4a1023}
+#sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin-top:16px}
+#ys:empty,#sc:empty,#sub:empty{display:none}#sc div{font-size:13px;color:var(--soft);line-height:1.25}
+#sc b{display:block;font:700 25px/1.15 "Gowun Batang","Nanum Myeongjo",serif;color:var(--ink);white-space:nowrap}
+#info p{margin:12px 0 0;font-size:15px}#info p.s{font-size:13px;color:var(--soft)}
+#info h3{font-size:16px;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+#info a{color:#ffb4a6}
+#wl{margin-top:4px}#wl button{display:block;width:100%;text-align:left;padding:8px 0;min-height:44px;border-bottom:1px solid #46192b;line-height:1.3;font-size:15px}
+#wl button:hover{color:#ffb4a6}#wl small{display:block;color:var(--soft);font-size:13px}
+#go{margin-top:14px;min-height:44px;width:100%;border-radius:6px;background:#7d2745;font-weight:600}
+#go:hover{background:#96355a}
+#sub{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+#sub button{background:#46192b;border-radius:5px;padding:6px 10px;font-size:14px;text-align:left}
+#sub button:hover{background:#6b2540}
+#x{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:22px;color:var(--soft)}
+#ctl{position:absolute;right:16px;bottom:20px;display:flex;gap:8px;z-index:2}
+#ctl button{min-width:44px;height:44px;border-radius:6px;background:var(--panel);font-size:20px;box-shadow:0 4px 14px #0006}
+#ctl .w{padding:0 14px;font-size:15px}
+#ctl button:hover{background:#6b2540}
+#layers{position:absolute;left:16px;bottom:20px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;max-width:calc(100% - 280px)}
+#layers label{display:flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:6px;background:var(--panel);font-size:14px;cursor:pointer}
+#layers input{accent-color:var(--hot);width:16px;height:16px}
+#tip{position:absolute;pointer-events:none;background:#1f0a13f2;padding:6px 10px;border-radius:5px;font-size:14px;z-index:4;max-width:260px;line-height:1.35}
+#tip small{color:var(--soft);display:block}
+#load{position:absolute;left:50%;top:16px;transform:translateX(-50%);background:var(--panel);padding:8px 16px;border-radius:20px;font-size:14px;z-index:4}
+#src{border-top:1px solid var(--line);padding:0 20px;font-size:13px;color:var(--soft)}
+#src summary{min-height:44px;display:flex;align-items:center;cursor:pointer}
+#src p{margin:0 0 10px;max-height:32vh;overflow:auto}
+#fold{display:none}
+@media(max-width:860px){#app{grid-template-columns:280px minmax(0,1fr)}#layers{max-width:calc(100% - 32px);bottom:74px}h1{font-size:23px}#info{width:300px}}
+@media(max-width:640px){
+#app{display:block}#stage{height:100%}
+#side{position:absolute;left:0;right:0;bottom:0;height:auto;max-height:72%;border-radius:14px 14px 0 0}
+#side header{padding:12px 16px 10px}h1{font-size:19px;margin-bottom:8px;padding-right:90px}
+#fold{display:block;position:absolute;right:10px;top:4px;height:44px;padding:0 10px;font-size:14px;color:var(--soft)}
+#side:not(.open) #list,#side:not(.open) #src{display:none}
+#jump{padding:0 16px 12px}
+#layers{display:none}#ctl{bottom:174px;right:10px;flex-direction:column}#ctl .w{padding:0 8px;font-size:13px}
+#info{top:10px;right:10px;left:10px;width:auto;max-height:46%}#flt,#tabs{margin-left:16px;margin-right:16px}#flt{padding:0 0 10px}#side:not(.open) #tabs,#side:not(.open) #flt{display:none}#side.open #jump{display:none}
+#side{padding-bottom:env(safe-area-inset-bottom)}#ctl{bottom:calc(174px + env(safe-area-inset-bottom))}#info{top:calc(10px + env(safe-area-inset-top))}#load{top:calc(16px + env(safe-area-inset-top))}
+#flt select{font-size:16px}}
+@media(hover:none){#tip{display:none}}
+</style></head><body>
+<div id="app">
+<aside id="side"><header><h1>국순당 와인 산지 지구본</h1><button id="fold" aria-expanded="false">목록 열기</button>
+<input id="q" type="search" placeholder="와인·생산자·산지 검색" aria-label="와인, 생산자, 산지 검색" autocomplete="off"></header>
+<div id="tabs" role="tablist"><button id="tw" role="tab" aria-selected="true">취급 와인</button><button id="tr" role="tab" aria-selected="false">산지</button></div>
+<div id="flt"><select id="fc" aria-label="국가"></select><select id="ft" aria-label="타입"></select><button id="fn" hidden></button></div>
+<div id="jump" aria-label="바로 가기"></div>
+<div id="list"></div>
+<details id="src"><summary>자료 출처와 정확도</summary><p>프랑스 아펠라시옹·크뤼·리외디: INAO 필지 구획(라이선스 우베르트), 지도용으로 단순화. 그 밖의 EU 산지: Candiago 외(2022) EU 와인 PDO 목록(CC BY 4.0), 시·군 경계 기준이라 실제 포도밭보다 넓습니다. 미국: UC Davis AVA 프로젝트(CC0). 호주: Wine Australia(CC BY 4.0). 바롤로·바르바레스코 MGA, 뉴질랜드, 칠레, 프랑켄: ArcGIS Online 공개 레이어. 독일·오스트리아의 일부 밭과 모젤 밭 위치: © OpenStreetMap 기여자(ODbL). 아르헨티나: geoBoundaries 행정구역. 바탕 지도: Natural Earth, NASA Blue Marble, GeoNames 도시. ‘위치점’으로 표시된 곳은 공개 경계가 없어 대략적인 위치만 찍었습니다. 법적 경계가 아닌 참고용 지도입니다. 평론가 점수는 Millesima, Wine.com, Bordoverview 등에 공개된 값이며, 95-97 같은 범위는 병입 전 시음 점수입니다.</p></details>
+</aside>
+<main id="stage"><canvas id="stars" aria-hidden="true"></canvas><div id="map" aria-label="와인 산지 지구본"></div>
+<div id="load" role="status">지구본을 불러오는 중</div>
+<section id="info" hidden aria-live="polite"><button id="x" aria-label="닫기">×</button><div id="crumb"></div><h2 id="ko"></h2><div id="orig"></div><span id="kind"></span><div id="ys"></div><div id="sc"></div><dl id="dl"></dl><div id="sub"></div><div id="more"></div></section>
+<div id="layers"></div>
+<div id="ctl"><button class="w" id="home">지구 전체</button><button id="zi" aria-label="확대">+</button><button id="zo" aria-label="축소">−</button></div>
+<div id="tip" hidden></div></main></div>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.css">
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.1/dist/maplibre-gl.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i), el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const here=f=>new URL(f,document.baseURI).href;
+const KIND={country:'국가',region:'산지',sub:'세부산지',aoc:'아펠라시옹',wide:'광역 아펠라시옹',denom:'세부 명칭',gc:'그랑 크뤼',pc:'프리미에 크뤼',vineyard:'포도밭',lieu:'마을급 리외디(밭)',pt:'위치점'};
+const PAL=['#8c1d3f','#c4513c','#cf8f22','#6f8430','#2f7a68','#2c6690','#7350a0','#b04a7c','#94602f','#3f918c','#c46f5e','#5d6f3e'];
+const VC={gc:'#8a0f2e',pc:'#e0526b',vineyard:'#b23a5a',lieu:'#e2a93b'};
+const SRC={INAO:'INAO 필지 구획','EU PDO':'EU PDO 목록',AVA:'UC Davis AVA','Wine Australia':'Wine Australia',VinPro:'VinPro',ArcGIS:'ArcGIS Online 공개 레이어',OSM:'OpenStreetMap',geoBoundaries:'geoBoundaries'};
+const ORDER=['프랑스','이탈리아','스페인','포르투갈','독일','오스트리아','영국','미국','칠레','아르헨티나','호주','뉴질랜드'];
+const CR=['로버트 파커 (WA)','잰시스 로빈슨 (20점)','제임스 서클링','와인 스펙테이터','비누스','디캔터','젭 더넉','와인 인수지애스트','제프 레브','제인 앤슨','와인 인디펜던트','팔스타프'];let WN=[],PR={},tab='w',only=null,wsel=null;
+let N=[],K={},GR=[],sel=null; const geo={},loaded={},show={reg:true,aoc:true,vin:true,city:true};
+// geometry decoding (delta-coded coordinates)
+const A='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_',D={};[...A].forEach((c,i)=>D[c]=i);
+const ring=(s,P)=>{const o=[];let n=0,m=1,x=0,y=0,f=0;for(let i=0;i<s.length;i++){const d=D[s[i]];n+=(d&31)*m;if(d&32)m*=32;else{const v=n%2?-(n+1)/2:n/2;if(f)y+=v,o.push([x/P,y/P]);else x+=v;f^=1;n=0;m=1}}return o};
+const poly=(s,P)=>({type:'MultiPolygon',coordinates:s.split('~').map(p=>p.split('.').map(r=>ring(r,P)))});
+const json=f=>fetch(here(f)).then(r=>{if(!r.ok)throw Error(f);return r.json()});
+const fc=a=>({type:'FeatureCollection',features:a});
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^\p{L}\p{N}]+/gu,'');
+const name=n=>n.k||n.n;
+// stars
+const sky=()=>{const c=$('stars'),w=c.width=c.clientWidth,h=c.height=c.clientHeight,g=c.getContext('2d');let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;for(let i=0;i<w*h/2600;i++){g.fillStyle=`rgba(255,${225+r()*30|0},${210+r()*40|0},${.15+r()*.6})`;const z=r()<.06?1.6:.8;g.beginPath();g.arc(r()*w,r()*h,z,0,7);g.fill()}};
+const skyRO=new ResizeObserver(sky);skyRO.observe($('stage'));
+const Z=(...a)=>['interpolate',['linear'],['zoom'],...a];
+const font=['IBM Plex Sans KR'];
+const map=new maplibregl.Map({container:'map',center:[8,38],zoom:1.7,minZoom:.6,maxZoom:17,attributionControl:false,dragRotate:true,localIdeographFontFamily:'"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif',
+ style:{version:8,projection:{type:'globe'},sky:{'atmosphere-blend':Z(0,1,5,.8,7,0)},
+ sources:{sat:{type:'raster',tiles:[here('tiles/').replace(/\/$/,'')+'/{z}-{x}-{y}.jpg'],tileSize:1024,maxzoom:2},base:{type:'geojson',data:fc([])},line:{type:'geojson',data:fc([])},city:{type:'geojson',data:fc([])},lab:{type:'geojson',data:fc([])},c:{type:'geojson',data:fc([])},r:{type:'geojson',data:fc([])},sel:{type:'geojson',data:fc([])},pin:{type:'geojson',data:fc([])}},
+ layers:[
+ {id:'bg',type:'background',paint:{'background-color':'#9dbcc6'}},
+ {id:'land',type:'fill',source:'base',filter:['==',['get','t'],'land'],paint:{'fill-color':'#efe8da','fill-antialias':true}},
+ {id:'sat',type:'raster',source:'sat',paint:{'raster-opacity':Z(3.8,1,6,0),'raster-saturation':.12,'raster-contrast':.08}},
+ {id:'lake',type:'fill',source:'base',minzoom:4,filter:['==',['get','t'],'lake'],paint:{'fill-color':'#9dbcc6','fill-opacity':Z(4,0,6,1)}},
+ {id:'river',type:'line',source:'line',minzoom:4.5,filter:['==',['get','t'],'river'],paint:{'line-color':'#7fa9b8','line-width':Z(5,.6,9,2.2,14,6),'line-opacity':Z(4.5,0,6,.95)}},
+ {id:'border',type:'line',source:'line',filter:['==',['get','t'],'border'],paint:{'line-color':['step',['zoom'],'#ffffff',5.5,'#8d7f78'],'line-opacity':Z(1,.25,5,.6),'line-width':Z(1,.5,8,1.6)}},
+ {id:'c-f',type:'fill',source:'c',maxzoom:5.5,paint:{'fill-color':'#d63a5c','fill-opacity':Z(1,.34,3.5,.2,5,0)}},
+ {id:'c-l',type:'line',source:'c',maxzoom:6,paint:{'line-color':'#ffd9cf','line-opacity':Z(1,.45,5,.5,6,0),'line-width':.8}},
+ {id:'r-f',type:'fill',source:'r',minzoom:2.3,filter:['==',['get','t'],'region'],paint:{'fill-color':['get','col'],'fill-opacity':Z(2.3,.15,3.5,.6,6,.38,8.5,.06,10,0)}},
+ {id:'r-l',type:'line',source:'r',minzoom:2.3,filter:['==',['get','t'],'region'],paint:{'line-color':['step',['zoom'],'#fff3ea',5,['get','col']],'line-width':Z(3,.8,7,2.4),'line-opacity':Z(2.3,.3,4,.9,11,.35)}},
+ {id:'s-f',type:'fill',source:'r',minzoom:5,filter:['==',['get','t'],'sub'],paint:{'fill-color':['get','col'],'fill-opacity':Z(5,0,6.5,.34,9,.12,11,0)}},
+ {id:'s-l',type:'line',source:'r',minzoom:5,filter:['==',['get','t'],'sub'],paint:{'line-color':['get','col'],'line-width':1.6,'line-dasharray':[3,2],'line-opacity':Z(5,0,6.5,.9,13,.4)}},
+ {id:'aoc-top',type:'background',layout:{visibility:'none'}},
+ {id:'vin-top',type:'background',layout:{visibility:'none'}},
+ {id:'sel-f',type:'fill',source:'sel',paint:{'fill-color':'#ff5a4a','fill-opacity':.22}},
+ {id:'sel-l0',type:'line',source:'sel',paint:{'line-color':'#fff','line-width':5,'line-opacity':.85}},
+ {id:'sel-l',type:'line',source:'sel',paint:{'line-color':'#d3163a','line-width':2.6}},
+ {id:'pin-d',type:'circle',source:'pin',paint:{'circle-radius':15,'circle-color':'#ff5a4a','circle-opacity':.25,'circle-stroke-color':'#d3163a','circle-stroke-width':3}},
+ {id:'city-d',type:'circle',source:'city',minzoom:4,filter:['<=',['get','z'],['zoom']],paint:{'circle-radius':Z(5,2,12,3.5),'circle-color':'#fff','circle-stroke-color':'#4d4340','circle-stroke-width':1.2}},
+ {id:'city-t',type:'symbol',source:'city',minzoom:4,filter:['<=',['get','z'],['zoom']],layout:{'text-field':['get','n'],'text-font':font,'text-size':Z(5,11,13,14),'text-anchor':'left','text-offset':[.6,0],'symbol-sort-key':['get','z']},paint:{'text-color':'#4d4340','text-halo-color':'#fffaf2','text-halo-width':1.4}},
+ {id:'pt-d',type:'circle',source:'lab',filter:['all',['==',['get','t'],'pt'],['<=',['get','z'],['+',['zoom'],1.2]]],paint:{'circle-radius':Z(3,3.5,9,7),'circle-color':'#d63a5c','circle-stroke-color':'#fff','circle-stroke-width':1.6}},
+ ...['lieu','cru','aoc','sub','region','country'].map(k=>{const C={lieu:['==',['get','t'],'lieu'],cru:['in',['get','t'],['literal',['gc','pc','vineyard']]],aoc:['in',['get','t'],['literal',['aoc','denom','pt']]],sub:['==',['get','t'],'sub'],region:['==',['get','t'],'region'],country:['==',['get','t'],'country']}[k];
+  const hide={region:9.5,sub:11.5,country:5}[k];
+  return{id:'t-'+k,type:'symbol',source:'lab',...(hide?{maxzoom:hide}:{}),filter:['all',C,['<=',['get','z'],['+',['zoom'],.25]]],layout:{'text-field':['case',['all',['has','k'],['!=',['get','k'],['get','n']]],['format',['get','k'],{},'\n',{},['get','n'],{'font-scale':.76},['case',['has','w'],['concat','\n와인 ',['to-string',['get','w']],'종'],''],{'font-scale':.84}],['format',['get','n'],{},['case',['has','w'],['concat','\n와인 ',['to-string',['get','w']],'종'],''],{'font-scale':.84}]],'text-font':font,'text-size':{country:Z(1,13,4,19),region:Z(3,13,7,20),sub:Z(5,13,9,18),aoc:Z(6,12.5,13,18),cru:Z(11,11.5,16,17),lieu:Z(13,11,17,15)}[k],'text-max-width':9,'text-line-height':1.15,'text-padding':4,'symbol-sort-key':['get','s']},paint:{'text-color':k=='country'?'#fff':k=='lieu'?'#6d4a06':k=='cru'?'#6b0c25':['step',['zoom'],'#fff',5.3,k=='aoc'?'#3b1220':'#5c0f2b'],'text-halo-color':k=='country'?'#3a0f1c':k=='lieu'||k=='cru'?'#fffaf2':['step',['zoom'],'#3a0f1c',5.3,'#fffaf2'],'text-halo-width':1.7}}})
+ ]}});
+map.touchZoomRotate.enable();window.wineMap=map;
+const feats=(rows,P)=>rows.filter(o=>K[o.i]).map(o=>{const n=K[o.i];return{type:'Feature',id:o.i,geometry:geo[o.i]=poly(o.g,P),properties:{i:o.i,t:n.t,z:n.z,col:n.col,...(n.w?{w:n.w}:{})}}});
+const busy=new Set(),say=()=>{$('load').hidden=!busy.size;if(busy.size)$('load').textContent=[...busy][0]};
+const gname=k=>{const x=N.find(n=>n.g==k);let p=x;while(p&&!['region','country'].includes(p.t))p=K[p.p];return p?name(p):''};
+const load=k=>loaded[k]||(loaded[k]=(async()=>{const m=gname(k)+' 경계를 불러오는 중';busy.add(m);say();try{
+ const rows=await json(`geo-${k}.json`),v=k[0]=='v',P=v||k.startsWith('fr')?1e5:1e4;
+ const F=feats(rows,P);
+ map.addSource('g-'+k,{type:'geojson',data:fc(F),tolerance:v?.15:.3,maxzoom:v?16:14});
+ const top=v?'vin-top':'aoc-top',vis={visibility:show[v?'vin':'aoc']?'visible':'none'},flt=['all',['!=',['get','t'],'wide'],['<=',['get','z'],['+',['zoom'],1.3]]];
+ map.addLayer({id:'f-'+k,type:'fill',source:'g-'+k,layout:vis,filter:flt,paint:{'fill-color':['get','col'],'fill-opacity':v?Z(9,.75,13,.55,16,.32):k.startsWith('fr')?Z(6,.6,10,.45,13,.25):Z(5,.32,10,.2)}},top);
+ map.addLayer({id:'l-'+k,type:'line',source:'g-'+k,layout:vis,filter:flt,paint:{'line-color':v?'#fff8ef':['get','col'],'line-width':v?Z(11,.4,16,1.8):Z(6,.5,12,1.6),'line-opacity':.9}},top);
+ }catch(e){loaded[k]=null}finally{busy.delete(m);say()}})());
+const hit=()=>{const z=map.getZoom();if(z<4.6||!GR.length)return;const b=map.getBounds(),w=b.getWest(),e=b.getEast(),s=b.getSouth(),n=b.getNorth();
+ for(const g of GR){if('cr'.includes(g.k))continue;const need=g.k=='v_lieu'?12:g.k[0]=='v'?9:g.k.startsWith('fr')?5.4:4.6;if(z>=need&&g.b[0]<=e&&g.b[2]>=w&&g.b[1]<=n&&g.b[3]>=s)load(g.k)}
+ if(!loaded.city){loaded.city=1;json('cities.json').then(a=>map.getSource('city').setData(fc(a.map(o=>({type:'Feature',geometry:{type:'Point',coordinates:o.c},properties:{n:o.n,z:o.z}})))))}};
+map.on('moveend',hit);
+// tree
+const path=n=>{const o=[];for(let p=K[n.p];p;p=K[p.p])o.unshift(p);return o};
+const row=n=>{const d=el('div'),r=el('div','row');r.dataset.i=n.i;const t=el('button','tg',n.ch.length?'▸':'');if(n.ch.length){t.setAttribute('aria-label',name(n)+' 펼치기');t.setAttribute('aria-expanded','false')}else t.tabIndex=-1;
+ const b=el('button','nm');if(n.t!='country'){const c=el('span','dot');c.style.background=n.col||'#d63a5c';b.append(c)}b.append(name(n));b.append(el('i','',`와인 ${n.w}종`));if(n.k&&n.k!=n.n)b.append(el('small','',n.n));
+ r.append(t,b);d.append(r);let k=null;d.open=(on)=>{if(on&&!k){k=el('div','kids');k.append(...n.ch.map(row));d.append(k)}if(k)k.hidden=!on;t.textContent=on?'▾':'▸';t.setAttribute('aria-expanded',on)};
+ t.onclick=()=>n.ch.length&&d.open(!k||k.hidden);b.onclick=()=>{pick(n);if(n.ch.length)d.open(true)};n.dom=d;return d};
+let roots=[];
+const tree=()=>$('list').replaceChildren(...roots.map(n=>n.dom||row(n)));
+const AB={WA:'로버트 파커',RP:'로버트 파커',JR:'잰시스 로빈슨',JS:'제임스 서클링',WS:'와인 스펙테이터',VN:'비누스',DE:'디캔터',DC:'디캔터',JD:'젭 더넉',WE:'와인 인수지애스트',JL:'제프 레브',JA:'제인 앤슨',TWI:'와인 인디펜던트',WI:'와인 인디펜던트',FA:'팔스타프',NM:'닐 마틴',AG:'안토니오 갈로니',TA:'팀 앳킨'},ab=s=>s&&s.replace(/\b([A-Z]{2,3})(?= ?\d)/g,(m,k)=>AB[k]||m);
+const yr=v=>v.y||'빈티지 미표기';
+const wrow=(w,sub)=>{const r=el('div','row'),b=el('button','nm');r.dataset.w=w.i;b.style.paddingLeft='12px';const ys=[...new Set(w.v.map(v=>v.y).filter(Boolean))];b.append(w.k,el('small','',[sub===false?'':w.o,ys.join(', ')].filter(Boolean).join(' · ')));b.onclick=()=>pickWine(w);r.append(b);return r};
+const inside=(i,top)=>{for(let n=K[i];n;n=K[n.p])if(n.i==top)return true;return false};
+const wlist=()=>{const c=$('fc').value,t=$('ft').value;$('fn').hidden=!only;if(only)$('fn').textContent=name(only)+' 와인만 보는 중 · 전체 보기';
+ const a=WN.filter(w=>(!c||w.cc==c)&&(!t||w.t==t)&&(!only||inside(w.node,only.i)));const g={};for(const w of a)(g[w.p]??=[]).push(w);
+ const e=Object.entries(g).sort((x,y)=>PR[x[0]].k.localeCompare(PR[y[0]].k,'ko'));
+ $('list').replaceChildren(...(a.length?e.flatMap(([p,ws])=>[el('h3','',PR[p].k+' '+ws.length),...ws.map(w=>wrow(w))]):[el('p','','이 조건에 맞는 취급 와인이 없습니다.')]))};
+const showTab=t=>{tab=t;$('tw').setAttribute('aria-selected',t=='w');$('tr').setAttribute('aria-selected',t=='r');$('flt').hidden=t!='w';$('jump').hidden=t=='w';t=='w'?wlist():tree()};
+$('tw').onclick=()=>{$('q').value='';showTab('w')};$('tr').onclick=()=>{$('q').value='';showTab('r')};
+$('fc').onchange=$('ft').onchange=()=>{$('q').value='';wlist()};$('fn').onclick=()=>{only=null;wlist()};
+const find=()=>{const raw=$('q').value.trim(),q=fold(raw);if(!q)return showTab(tab);$('side').classList.add('open');$('fold').textContent='목록 닫기';
+ const tk=raw.split(/\s+/).map(fold).filter(Boolean),ws=[];
+ for(const w of WN){const all=tk.every(t=>w.f.includes(t))||w.f.includes(q);if(!all)continue;const nm=w.hk==q||w.ho==q?-1:w.hk.startsWith(q)||w.ho.startsWith(q)||w.fk.startsWith(q)||w.fo.startsWith(q)?0:w.fk.includes(q)||w.fo.includes(q)?1:2;ws.push([nm,w])}
+ ws.sort((x,y)=>x[0]-y[0]||x[1].fk.length-y[1].fk.length);const m=[];
+ for(const n of N){const a=n.fk.indexOf(q),b=n.fn.indexOf(q);if(a<0&&b<0)continue;m.push([(a==0||b==0?0:10)+(n.fk==q||n.fn==q?-5:0)+(n.w?-1:0)+{country:0,region:1,sub:2,aoc:2,gc:2,wide:3,denom:4,pc:4,vineyard:4,pt:3,lieu:6}[n.t],n])}
+ m.sort((x,y)=>x[0]-y[0]);
+ const A=ws.length?[el('h3','','취급 와인 '+ws.length),...ws.slice(0,80).map(([,w])=>wrow(w))]:[],
+ B=m.length?[el('h3','','산지·밭 '+m.length),...m.slice(0,40).map(([,n])=>{const r=el('div','row'),b=el('button','nm');b.style.paddingLeft='12px';b.append(name(n),el('i','',KIND[n.t]),el('small','',[n.k&&n.k!=n.n?n.n:'',path(n).map(name).join(' › ')].filter(Boolean).join(' · ')));b.onclick=()=>pick(n);r.append(b);return r})]:[];
+ const top=m.length&&m[0][0]<=0&&!(ws.length&&ws[0][0]<=0);
+ $('list').replaceChildren(...(A.length||B.length?(top?[...B.slice(0,4),...A,...(B.length>4?[el('h3','','산지·밭 더 보기'),...B.slice(4)]:[])]:[...A,...B]):[el('p','','취급 와인이나 산지 중에 없습니다. 현지어 이름으로도 검색해 보세요.')]));$('list').scrollTop=0};
+$('q').oninput=find;$('q').onkeydown=e=>{if(e.key=='Enter'){const b=$('list').querySelector('.nm');if(b)b.click()}};
+// selection
+const crumbs=(ps)=>$('crumb').replaceChildren(...ps.flatMap((p,i)=>{const b=el('button','',name(p));b.onclick=()=>pick(p);return i?[' › ',b]:[b]}));
+const move=async(n,fly=true)=>{spin=false;sel=n;
+ if(innerWidth<=640){$('side').classList.remove('open');$('fold').textContent='목록 열기'}
+ if(fly){const wide=innerWidth>1100;map.fitBounds([[n.b[0],n.b[1]],[n.b[2],n.b[3]]],{padding:innerWidth<=640?{top:Math.round(innerHeight*.47),bottom:150,left:20,right:20}:{top:50,bottom:80,left:40,right:wide?400:40},maxZoom:n.t=='pt'?(n.z>9?14:10):16,duration:2600})}
+ map.getSource('sel').setData(fc([]));map.getSource('pin').setData(n.t=='pt'?{type:'Point',coordinates:n.c}:fc([]));if(n.g){if(!geo[n.i])await load(n.g);if(sel==n&&geo[n.i])map.getSource('sel').setData(geo[n.i])}};
+const link=(u)=>{const a=el('a','',new URL(u).hostname.replace('www.',''));a.href=u;a.target='_blank';a.rel='noopener';return a};
+const pickWine=(w,vi=0,fly=true)=>{const n=K[w.node],v=w.v[vi],p=PR[w.p];if(fly||wsel!=w)move(n,fly);wsel=w;$('info').hidden=false;$('info').scrollTop=0;
+ crumbs([...path(n),n]);$('ko').textContent=w.k;$('orig').textContent=w.o;$('kind').textContent=[w.t,w.a].filter(Boolean).join(' · ');$('kind').style.background='#6b2540';
+ $('ys').replaceChildren(...w.v.map((x,i)=>{const b=el('button','',yr(x));if(x.ml&&x.ml!=750)b.append(el('small','',x.ml+'ml'));b.setAttribute('aria-pressed',i==vi);b.onclick=()=>pickWine(w,i,false);return b}));
+ $('sc').replaceChildren(...(v.c||[]).map((x,i)=>{if(!x)return null;const d=el('div');d.append(el('b','',x),CR[i]);return d}).filter(Boolean));
+ const none=!v.c&&!v.q;
+ $('dl').replaceChildren(...[['점수',none?'이 빈티지의 공개된 평론가 점수를 찾지 못했습니다.':''],['그 밖의 점수',ab(v.q)],['다른 빈티지',ab(v.r)],['해의 평가',v.w?[v.w[0]&&'Wine Spectator '+v.w[0],v.w[1]&&'2025 차트 '+v.w[1]].filter(Boolean).join(', ')+(v.z?` (${v.z})`:''):''],['품종',w.g],['위치',w.m||({gc:'밭 경계',pc:'밭 경계',lieu:'밭 경계',vineyard:'밭 경계'}[n.t]||'산지 경계')+'로 표시']].filter(r=>r[1]).flatMap(r=>[el('dt','',r[0]),el('dd','',r[1])]));
+ if(v.u&&/^http/.test(v.u)){const d=el('dd');d.append(link(v.u));$('dl').append(el('dt','','점수 출처'),d)}
+ $('sub').replaceChildren();const m=[el('h3','',p.k),el('p','s',[p.o,p.l].filter(Boolean).join(' · '))];for(const t of[p.h,p.s])if(t)m.push(el('p','',t));if(p.f)m.push(el('p','s','설립·소유: '+p.f));
+ if(p.e)m.push(el('p','s',p.e==2?'생산자 설명은 대부분 일반 지식이라 공식 자료와 대조가 필요합니다.':'생산자 설명 일부는 일반 지식으로 보완했습니다.'));
+ if(p.u.length){const q=el('p','s','참고: ');p.u.forEach((u,i)=>q.append(i?', ':'',link(u)));m.push(q)}
+ const o=WN.filter(x=>x.p==w.p&&x!=w);if(o.length){m.push(el('h3','',`같은 생산자의 취급 와인 ${o.length}`));m.push(wl(o.slice(0,12)))}
+ $('more').replaceChildren(...m);mark()};
+const wl=a=>{const d=el('div');d.id='wl';d.append(...a.map(w=>{const b=el('button','',w.k);b.append(el('small','',[...new Set(w.v.map(v=>v.y).filter(Boolean))].join(', ')||w.o));b.onclick=()=>pickWine(w);return b}));return d};
+const mark=()=>{document.querySelectorAll('#list .row.on').forEach(r=>r.classList.remove('on'));const r=wsel&&$('list').querySelector(`[data-w="${wsel.i}"]`);if(r){r.classList.add('on');r.scrollIntoView({block:'nearest'})}};
+const pick=async(n,fly=true)=>{wsel=null;$('info').hidden=false;$('info').scrollTop=0;$('ys').replaceChildren();$('sc').replaceChildren();
+ crumbs(path(n));
+ $('ko').textContent=name(n);$('orig').textContent=n.k&&n.k!=n.n?n.n:'';$('kind').textContent=KIND[n.t];$('kind').style.background=VC[n.t]&&n.t!='lieu'?VC[n.t]:'#6b2540';
+ const ha=n.a,rows=[['품종',n.v],['면적',ha&&!['country'].includes(n.t)&&['gc','pc','lieu','vineyard'].includes(n.t)?`약 ${ha<10?ha:Math.round(ha)}ha (지도 계산값)`:''],['참고',n.o],['자료',SRC[n.s]||n.s]].filter(r=>r[1]);
+ $('dl').replaceChildren(...rows.flatMap(r=>[el('dt','',r[0]),el('dd','',r[1])]));
+ const ch=n.ch.slice().sort((a,b)=>(b.a||0)-(a.a||0));$('sub').replaceChildren(...ch.slice(0,18).map(c=>{const b=el('button','',name(c));b.onclick=()=>pick(c);return b}),...(ch.length>18?[el('span','',`외 ${ch.length-18}곳은 왼쪽 목록에 있습니다`)]:[]));
+ const ws=WN.filter(w=>inside(w.node,n.i)).sort((a,b)=>(a.node==n.i?0:1)-(b.node==n.i?0:1));
+ const m=[];if(ws.length){m.push(el('h3','',`국순당 취급 와인 ${ws.length}종`),wl(ws.slice(0,8)));if(ws.length>8){const g=el('button','',`${ws.length}종 모두 목록으로 보기`);g.id='go';g.onclick=()=>{only=n;$('fc').value='';$('ft').value='';$('q').value='';showTab('w');$('side').classList.add('open');$('list').scrollTop=0};m.push(g)}}else m.push(el('p','s','이 산지의 취급 와인은 없습니다.'));$('more').replaceChildren(...m);
+ document.querySelectorAll('.row.on').forEach(r=>r.classList.remove('on'));
+ if(tab=='r'&&!$('q').value){for(const p of path(n))if(p.dom)p.dom.open(true);const r=n.dom?.firstChild;if(r){r.classList.add('on');r.scrollIntoView({block:'nearest'})}}
+ move(n,fly)};
+$('x').onclick=()=>{$('info').hidden=true;sel=wsel=null;map.getSource('sel').setData(fc([]));map.getSource('pin').setData(fc([]));mark()};
+const at=p=>{const f=map.queryRenderedFeatures(p,{layers:map.getStyle().layers.filter(l=>/^(f-|r-f|s-f|c-f|pt-d|t-)/.test(l.id)&&map.getLayoutProperty(l.id,'visibility')!='none').map(l=>l.id)});let b=null;const z=map.getZoom();
+ for(const x of f){const n=K[x.properties.i];if(!n)continue;if(n.t=='pt')return n;if(n.t=='region'&&z>10||n.t=='sub'&&z>11)continue;if(!b||(n.a||0)<(b.a||0))b=n}return b};
+map.on('click',e=>{const n=at(e.point);if(n)pick(n,map.getZoom()<n.z+1)});
+let tq=0;map.on('mousemove',e=>{cancelAnimationFrame(tq);tq=requestAnimationFrame(()=>{const n=at(e.point),t=$('tip');map.getCanvas().style.cursor=n?'pointer':'';t.hidden=!n;if(n){t.replaceChildren(name(n),el('small','',KIND[n.t]+(n.k&&n.k!=n.n?' · '+n.n:'')));const w=$('stage').clientWidth;t.style.left=Math.min(e.point.x+14,w-240)+'px';t.style.top=e.point.y+16+'px'}})});
+map.on('mouseout',()=>$('tip').hidden=true);
+// controls
+$('zi').onclick=()=>map.zoomIn();$('zo').onclick=()=>map.zoomOut();$('home').onclick=()=>{$('x').onclick();map.flyTo({center:[8,38],zoom:innerWidth<=640?.9:1.7,pitch:0,bearing:0,duration:2000})};
+$('fold').onclick=()=>{if(!$('list').children.length)showTab(tab);const o=$('side').classList.toggle('open');$('fold').textContent=o?'목록 닫기':'목록 열기';$('fold').setAttribute('aria-expanded',o)};
+const LY=[['reg','산지',/^(r|s)-[fl]$|^t-(region|sub)$/],['aoc','아펠라시옹',/^[fl]-(?!v_)|^t-aoc$/],['vin','밭·크뤼',/^[fl]-v_|^t-(cru|lieu)$/],['city','도시',/^city/]];
+$('layers').append(...LY.map(([k,t,re])=>{const l=el('label'),c=el('input');c.type='checkbox';c.checked=true;c.id='ly-'+k;c.onchange=()=>{show[k]=c.checked;for(const y of map.getStyle().layers)if(re.test(y.id))map.setLayoutProperty(y.id,'visibility',c.checked?'visible':'none')};l.append(c,t);return l}));
+// slow spin until touched
+let spin=!matchMedia('(prefers-reduced-motion:reduce)').matches,last=0;const turn=t=>{if(!spin)return;if(last&&map.getZoom()<3){const c=map.getCenter();c.lng-=(t-last)*.003;map.jumpTo({center:c})}last=t;requestAnimationFrame(turn)};
+for(const e of['pointerdown','wheel','keydown'])addEventListener(e,()=>spin=false,{passive:true});
+// boot
+const start=async()=>{try{
+ const [ns,gs,gc,gr,ww,pp]=await Promise.all(['nodes.json','groups.json','geo-c.json','geo-r.json','wines.json','producers.json'].map(json));N=ns.filter(n=>n.w);{const g=new Set(N.map(n=>n.g));GR=gs.filter(x=>g.has(x.k))}for(const n of N){K[n.i]=n;n.ch=[]}
+ for(const n of N){if(K[n.p])K[n.p].ch.push(n);n.fk=fold(n.k||'');n.fn=fold(n.n)}
+ const cnt=n=>n.all=n.ch.reduce((s,c)=>s+1+cnt(c),0);
+ roots=N.filter(n=>n.p==null);roots.forEach((r,ri)=>{cnt(r);const go=(n,d)=>n.ch.forEach((c,i)=>{c.col=VC[c.t]||PAL[(i+(d?n.i:ri))%PAL.length];go(c,d+1)});go(r,0)});
+ const oi=n=>{const i=ORDER.indexOf(n.k);return i<0?99:i};roots.sort((a,b)=>oi(a)-oi(b)||a.k.localeCompare(b.k,'ko'));
+ for(const p of pp)PR[p.i]=p;WN=ww;for(const w of WN){const n=K[w.node],p=PR[w.p],ps=[...path(n),n];w.cc=name(ps[0]);w.fk=fold(w.k);w.fo=fold(w.o);w.hk=fold(w.k.replace(/^(샤[또토]|도멘|메종)\s*/,''));w.ho=fold(w.o.replace(/^(Château|Domaine|Maison)\s+/,''));w.f=[w.k,w.o,p.k,p.o,w.a||'',w.t,...ps.flatMap(x=>[x.k||'',x.n]),...w.v.flatMap(v=>[v.y])].map(fold).join('|')}
+ const opt=(s,h,a)=>s.append(...[['',h],...a.map(x=>[x,x])].map(([v,t])=>{const o=el('option','',t);o.value=v;return o}));opt($('fc'),'모든 국가',ORDER.filter(c=>WN.some(w=>w.cc==c)));opt($('ft'),'모든 타입',[...new Set(WN.map(w=>w.t))]);
+ const rk={country:0,region:1,sub:2,aoc:3,pt:3,gc:4,denom:5,pc:5,vineyard:5,lieu:6};
+ const put=()=>{map.getSource('c').setData(fc(feats(gc,1e4)));map.getSource('r').setData(fc(feats(gr,1e4)));loaded.c=loaded.r=1;
+  map.getSource('lab').setData(fc(N.filter(n=>n.t!='wide').map(n=>({type:'Feature',geometry:{type:'Point',coordinates:n.c},properties:{i:n.i,t:n.t,n:n.n,...(n.k?{k:n.k}:{}),...(n.w?{w:n.w}:{}),z:n.t=='country'?({FR:0,IT:0,ES:0,US:0,AU:0,CL:0,AR:0,NZ:.8,DE:.5,PT:1.2}[n.cc]??1.6):n.z,s:rk[n.t]*100+n.z-(n.w?60:0)}}))))};
+ put();showTab('w');
+ const J=[['보르도','Bordeaux','region'],['코트 드 뉘','Côte de Nuits','sub'],['코트 드 본','Côte de Beaune','sub'],['샤블리','Chablis','aoc'],['샹파뉴','Champagne','region'],['알자스','Alsace','region'],['바롤로','Barolo','aoc'],['토스카나','Toscana','region'],['리오하','Rioja','aoc'],['모젤','Mosel','region'],['나파 밸리','Napa Valley','aoc'],['바로사','Barossa','sub'],['멘도사','Mendoza','region']];
+ $('jump').append(...J.map(([t,n,k])=>{const x=N.find(a=>a.n==n&&a.t==k),b=el('button','',t);b.onclick=()=>x&&pick(x);b.hidden=!x;return b}));
+ $('load').hidden=true;requestAnimationFrame(turn);
+ const b=await json('base.json'),ls=o=>({type:'MultiLineString',coordinates:o.g.split('~').map(s=>ring(s,1e4))});
+ map.getSource('base').setData(fc(b.filter(o=>o.t=='land'||o.t=='lake').map(o=>({type:'Feature',geometry:poly(o.g,1e4),properties:{t:o.t}}))));
+ map.getSource('line').setData(fc(b.filter(o=>o.t=='river'||o.t=='border').map(o=>({type:'Feature',geometry:ls(o),properties:{t:o.t}}))));
+ hit()}catch(e){$('load').hidden=false;$('load').textContent='지도를 불러오지 못했습니다. 새로고침해 주세요.';console.error(e)}};
+if('serviceWorker' in navigator&&!location.hostname.includes('claude'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(innerWidth<=640)map.setZoom(.9);
+document.fonts.load('500 16px "IBM Plex Sans KR"','가').catch(()=>{}).then(()=>map.loaded()||map.isStyleLoaded()?start():map.once('load',start));
+}
+</script></body></html>
