@@ -67,7 +67,7 @@ h1{font:700 27px/1.2 "Gowun Batang","Nanum Myeongjo",serif;margin:0 0 12px}
 #ys button small{font-weight:400;display:block;font-size:13px;line-height:1.1}
 #ys [aria-pressed=true]{background:#f8eee8;color:#4a1023}
 #sc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;margin-top:16px}
-#ys:empty,#sc:empty,#sub:empty{display:none}#sc div{font-size:13px;color:var(--soft);line-height:1.25}
+#ws{margin-top:12px}#info #ws a{display:block;font-size:14px;line-height:40px}#info #ws a:first-child{border-radius:6px;background:#7d2745;color:#fff;font-weight:600;font-size:15px;line-height:1.4;padding:11px 12px;text-align:center;text-decoration:none}#info #ws a:first-child:hover{background:#96355a}#ws p{margin:4px 0 0!important}#ws:empty,#ys:empty,#sc:empty,#sub:empty{display:none}#sc div{font-size:13px;color:var(--soft);line-height:1.25}
 #sc b{display:block;font:700 25px/1.15 "Gowun Batang","Nanum Myeongjo",serif;color:var(--ink);white-space:nowrap}
 #info p{margin:12px 0 0;font-size:15px}#info p.s{font-size:13px;color:var(--soft)}
 #info h3{font-size:16px;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line)}
@@ -103,9 +103,8 @@ h1{font:700 27px/1.2 "Gowun Batang","Nanum Myeongjo",serif;margin:0 0 12px}
 #side:not(.open) #list,#side:not(.open) #src{display:none}
 #jump{padding:0 16px 12px}
 #layers{display:none}#ctl{bottom:174px;right:10px;flex-direction:column}#ctl .w{padding:0 8px;font-size:13px}
-#info{top:10px;right:10px;left:10px;width:auto;max-height:46%}#flt,#tabs{margin-left:16px;margin-right:16px}#flt{padding:0 0 10px}#side:not(.open) #tabs,#side:not(.open) #flt{display:none}#side.open #jump{display:none}
-#side{padding-bottom:env(safe-area-inset-bottom)}#ctl{bottom:calc(174px + env(safe-area-inset-bottom))}#info{top:calc(10px + env(safe-area-inset-top))}#load{top:calc(16px + env(safe-area-inset-top))}
-#flt select{font-size:16px}}
+#info{top:10px;right:10px;left:10px;width:auto;max-height:46%}#flt,#tabs{margin-left:16px;margin-right:16px}#flt{padding:0 0 10px}#side:not(.open) #tabs,#side:not(.open) #flt{display:none}#side.open #jump{display:none}}
+@media(max-width:640px){#side{padding-bottom:env(safe-area-inset-bottom)}#ctl{bottom:calc(174px + env(safe-area-inset-bottom))}#info{top:calc(10px + env(safe-area-inset-top))}#load{top:calc(16px + env(safe-area-inset-top))}#flt select{font-size:16px}}
 @media(hover:none){#tip{display:none}}
 </style></head><body>
 <div id="app">
@@ -115,11 +114,11 @@ h1{font:700 27px/1.2 "Gowun Batang","Nanum Myeongjo",serif;margin:0 0 12px}
 <div id="flt"><select id="fc" aria-label="국가"></select><select id="ft" aria-label="타입"></select><button id="fn" hidden></button></div>
 <div id="jump" aria-label="바로 가기"></div>
 <div id="list"></div>
-<details id="src"><summary>자료 출처와 정확도</summary><p>프랑스 아펠라시옹·크뤼·리외디: INAO 필지 구획(라이선스 우베르트), 지도용으로 단순화. 그 밖의 EU 산지: Candiago 외(2022) EU 와인 PDO 목록(CC BY 4.0), 시·군 경계 기준이라 실제 포도밭보다 넓습니다. 미국: UC Davis AVA 프로젝트(CC0). 호주: Wine Australia(CC BY 4.0). 바롤로·바르바레스코 MGA, 뉴질랜드, 칠레, 프랑켄: ArcGIS Online 공개 레이어. 독일·오스트리아의 일부 밭과 모젤 밭 위치: © OpenStreetMap 기여자(ODbL). 아르헨티나: geoBoundaries 행정구역. 바탕 지도: Natural Earth, NASA Blue Marble, GeoNames 도시. ‘위치점’으로 표시된 곳은 공개 경계가 없어 대략적인 위치만 찍었습니다. 법적 경계가 아닌 참고용 지도입니다. 평론가 점수는 Millesima, Wine.com, Bordoverview 등에 공개된 값이며, 95-97 같은 범위는 병입 전 시음 점수입니다.</p></details>
+<details id="src"><summary>자료 출처와 정확도</summary><p>프랑스 아펠라시옹·크뤼·리외디: INAO 필지 구획(라이선스 우베르트), 지도용으로 단순화. 그 밖의 EU 산지: Candiago 외(2022) EU 와인 PDO 목록(CC BY 4.0), 시·군 경계 기준이라 실제 포도밭보다 넓습니다. 미국: UC Davis AVA 프로젝트(CC0). 호주: Wine Australia(CC BY 4.0). 바롤로·바르바레스코 MGA, 뉴질랜드, 칠레, 프랑켄: ArcGIS Online 공개 레이어. 독일·오스트리아의 일부 밭과 모젤 밭 위치: © OpenStreetMap 기여자(ODbL). 아르헨티나: geoBoundaries 행정구역. 바탕 지도: Natural Earth, NASA Blue Marble, GeoNames 도시. ‘위치점’으로 표시된 곳은 공개 경계가 없어 대략적인 위치만 찍었습니다. 법적 경계가 아닌 참고용 지도입니다. 평론가 점수는 Millesima, Wine.com, Bordoverview 등에 공개된 값이며, 95-97 같은 범위는 병입 전 시음 점수입니다. 와인서처 링크는 와인 이름과 빈티지로 만든 검색 주소라서, 이름이 비슷한 다른 와인이 먼저 나올 수 있습니다.</p></details>
 </aside>
 <main id="stage"><canvas id="stars" aria-hidden="true"></canvas><div id="map" aria-label="와인 산지 지구본"></div>
 <div id="load" role="status">지구본을 불러오는 중</div>
-<section id="info" hidden aria-live="polite"><button id="x" aria-label="닫기">×</button><div id="crumb"></div><h2 id="ko"></h2><div id="orig"></div><span id="kind"></span><div id="ys"></div><div id="sc"></div><dl id="dl"></dl><div id="sub"></div><div id="more"></div></section>
+<section id="info" hidden aria-live="polite"><button id="x" aria-label="닫기">×</button><div id="crumb"></div><h2 id="ko"></h2><div id="orig"></div><span id="kind"></span><div id="ys"></div><div id="ws"></div><div id="sc"></div><dl id="dl"></dl><div id="sub"></div><div id="more"></div></section>
 <div id="layers"></div>
 <div id="ctl"><button class="w" id="home">지구 전체</button><button id="zi" aria-label="확대">+</button><button id="zo" aria-label="축소">−</button></div>
 <div id="tip" hidden></div></main></div>
@@ -234,6 +233,7 @@ const link=(u)=>{const a=el('a','',new URL(u).hostname.replace('www.',''));a.hre
 const pickWine=(w,vi=0,fly=true)=>{const n=K[w.node],v=w.v[vi],p=PR[w.p];if(fly||wsel!=w)move(n,fly);wsel=w;$('info').hidden=false;$('info').scrollTop=0;
  crumbs([...path(n),n]);$('ko').textContent=w.k;$('orig').textContent=w.o;$('kind').textContent=[w.t,w.a].filter(Boolean).join(' · ');$('kind').style.background='#6b2540';
  $('ys').replaceChildren(...w.v.map((x,i)=>{const b=el('button','',yr(x));if(x.ml&&x.ml!=750)b.append(el('small','',x.ml+'ml'));b.setAttribute('aria-pressed',i==vi);b.onclick=()=>pickWine(w,i,false);return b}));
+ {const mk=(t,u)=>{const a=el('a','',t);a.href='https://www.wine-searcher.com/find/'+w.l+u;a.target='_blank';a.rel='noopener';return a};$('ws').replaceChildren(...(v.y?[mk(`와인서처에서 ${v.y} 빈티지 가격 보기 ↗`,'/'+v.y),mk('모든 빈티지 평균 가격 보기 ↗','')]:[mk('와인서처에서 평균 가격 보기 ↗','')]),...(v.ml&&v.ml!=750?[el('p','s',`이 상품은 ${v.ml}ml입니다. 와인서처 평균 가격은 750ml 기준입니다.`)]:[]))}
  $('sc').replaceChildren(...(v.c||[]).map((x,i)=>{if(!x)return null;const d=el('div');d.append(el('b','',x),CR[i]);return d}).filter(Boolean));
  const none=!v.c&&!v.q;
  $('dl').replaceChildren(...[['점수',none?'이 빈티지의 공개된 평론가 점수를 찾지 못했습니다.':''],['그 밖의 점수',ab(v.q)],['다른 빈티지',ab(v.r)],['해의 평가',v.w?[v.w[0]&&'Wine Spectator '+v.w[0],v.w[1]&&'2025 차트 '+v.w[1]].filter(Boolean).join(', ')+(v.z?` (${v.z})`:''):''],['품종',w.g],['위치',w.m||({gc:'밭 경계',pc:'밭 경계',lieu:'밭 경계',vineyard:'밭 경계'}[n.t]||'산지 경계')+'로 표시']].filter(r=>r[1]).flatMap(r=>[el('dt','',r[0]),el('dd','',r[1])]));
@@ -245,7 +245,7 @@ const pickWine=(w,vi=0,fly=true)=>{const n=K[w.node],v=w.v[vi],p=PR[w.p];if(fly|
  $('more').replaceChildren(...m);mark()};
 const wl=a=>{const d=el('div');d.id='wl';d.append(...a.map(w=>{const b=el('button','',w.k);b.append(el('small','',[...new Set(w.v.map(v=>v.y).filter(Boolean))].join(', ')||w.o));b.onclick=()=>pickWine(w);return b}));return d};
 const mark=()=>{document.querySelectorAll('#list .row.on').forEach(r=>r.classList.remove('on'));const r=wsel&&$('list').querySelector(`[data-w="${wsel.i}"]`);if(r){r.classList.add('on');r.scrollIntoView({block:'nearest'})}};
-const pick=async(n,fly=true)=>{wsel=null;$('info').hidden=false;$('info').scrollTop=0;$('ys').replaceChildren();$('sc').replaceChildren();
+const pick=async(n,fly=true)=>{wsel=null;$('info').hidden=false;$('info').scrollTop=0;$('ys').replaceChildren();$('ws').replaceChildren();$('sc').replaceChildren();
  crumbs(path(n));
  $('ko').textContent=name(n);$('orig').textContent=n.k&&n.k!=n.n?n.n:'';$('kind').textContent=KIND[n.t];$('kind').style.background=VC[n.t]&&n.t!='lieu'?VC[n.t]:'#6b2540';
  const ha=n.a,rows=[['품종',n.v],['면적',ha&&!['country'].includes(n.t)&&['gc','pc','lieu','vineyard'].includes(n.t)?`약 ${ha<10?ha:Math.round(ha)}ha (지도 계산값)`:''],['참고',n.o],['자료',SRC[n.s]||n.s]].filter(r=>r[1]);
@@ -290,7 +290,7 @@ const start=async()=>{try{
  map.getSource('base').setData(fc(b.filter(o=>o.t=='land'||o.t=='lake').map(o=>({type:'Feature',geometry:poly(o.g,1e4),properties:{t:o.t}}))));
  map.getSource('line').setData(fc(b.filter(o=>o.t=='river'||o.t=='border').map(o=>({type:'Feature',geometry:ls(o),properties:{t:o.t}}))));
  hit()}catch(e){$('load').hidden=false;$('load').textContent='지도를 불러오지 못했습니다. 새로고침해 주세요.';console.error(e)}};
-if('serviceWorker' in navigator&&!location.hostname.includes('claude'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 if(innerWidth<=640)map.setZoom(.9);
 document.fonts.load('500 16px "IBM Plex Sans KR"','가').catch(()=>{}).then(()=>map.loaded()||map.isStyleLoaded()?start():map.once('load',start));
 }

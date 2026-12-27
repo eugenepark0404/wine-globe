@@ -11,6 +11,7 @@ The interface is in Korean.
 - Search by wine, producer, or region, in Korean or the original language
 - Jump from a wine to its region or vineyard on the globe
 - Compare critic scores by vintage, and read about grapes and producers
+- Open Wine-Searcher to check prices for a wine, by vintage or across all vintages
 - Browse wines by country, type, or region
 - Reopen maps you have already viewed without an internet connection
 
