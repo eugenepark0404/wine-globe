@@ -12,7 +12,7 @@ The interface is in Korean.
 - Jump from a wine to its region or vineyard on the globe
 - Read about each wine: grape blend by vintage, aging, and what sets it apart, with sources
 - Compare critic scores by vintage, and read about grapes and producers
-- Open Wine-Searcher to check prices for a wine, by vintage or across all vintages
+- Read Korean descriptions of regions and villages, with sources; the ones not yet checked against official sources are marked
 - Browse wines by country, type, or region
 - Reopen maps you have already viewed without an internet connection
 
