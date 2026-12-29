@@ -245,7 +245,7 @@ const ext=(t,u,c)=>{const a=el('a',c||'',t);a.href=u;a.target='_blank';a.rel='no
 const pickV=v=>{const n=K[v.n];move(n);wsel=null;mark();$('info').hidden=false;$('info').scrollTop=0;grow(false);crumbs([...path(n),n]);$('ko').textContent=v.k;$('orig').textContent=v.o;$('kind').textContent='와이너리';$('kind').style.background='#6b2540';
  for(const i of['ys','sc','sub'])$(i).replaceChildren();
  const pics=el('div');pics.id='pics';pics.append(...(v.im||[]).map(m=>{const f=el('figure'),i=el('img'),c=el('figcaption','',m.t+' · ');i.src=here(m.f);i.alt=m.t;i.loading='lazy';c.append(ext(`사진: ${m.by}, ${m.lic}`,m.u));f.append(i,c);return f}));
- $('about').replaceChildren(pics,v.v?el('span','chk ok','공식 자료로 확인'):el('span','chk','확인 전 · 공식 자료와 아직 맞춰 보지 않은 설명'),el('p','',v.d));
+ $('about').replaceChildren(pics,v.v?el('span','chk ok','공식 자료로 확인'):'',el('p','',v.d));
  $('dl').replaceChildren(...[['위치',v.l],['설립·소유',v.f]].filter(r=>r[1]).flatMap(r=>[el('dt','',r[0]),el('dd','',r[1])]));
  const m=[el('h3','','와인 라인업')];for(const [t,ws] of v.w){m.push(el('p','s',t));const u=el('ul');u.id='line';u.append(...ws.map(([k,o,x])=>{const l=el('li','',k);l.append(el('small','',[o,x].filter(Boolean).join(' · ')));return l}));m.push(u)}
  if(v.h)m.push(ext('공식 홈페이지',v.h,'btn'));m.push(ext('구글에서 사진 보기','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(v.o+' wine'),'btn'));
@@ -292,7 +292,7 @@ const pickWine=(w,vi=0,fly=true)=>{const n=K[w.node],v=w.v[vi],p=PR[w.p];if(fly|
 const wl=a=>{const d=el('div');d.id='wl';d.append(...a.map(w=>{const b=el('button','',w.k);b.append(el('small','',[...new Set(w.v.map(v=>v.y).filter(Boolean))].join(', ')||w.o));b.onclick=()=>pickWine(w);return b}));return d};
 const mark=()=>{document.querySelectorAll('#list .row.on').forEach(r=>r.classList.remove('on'));const r=wsel&&$('list').querySelector(`[data-w="${wsel.i}"]`);if(r){r.classList.add('on');r.scrollIntoView({block:'nearest'})}};
 // 산지·마을·밭 설명. 따로 쓴 설명이 없으면 상위 산지의 설명을 대신 보여 주지 않고 '설명 없음'이라고만 적습니다.
-const about=n=>{const o=[];if(!n.de)return[el('p','s','설명 없음')];o.push(n.de.v?el('span','chk ok','공식 자료로 확인'):el('span','chk','확인 전 · 공식 자료와 아직 맞춰 보지 않은 설명'));o.push(el('p','',n.de.d));const q=el('p','s','설명 출처: ');n.de.s.forEach(([t,u],i)=>{const l=el('a','',t);l.href=u;l.target='_blank';l.rel='noopener';q.append(i?', ':'',l)});o.push(q);return o};
+const about=n=>{const o=[];if(!n.de)return[el('p','s','설명 없음')];if(n.de.v)o.push(el('span','chk ok','공식 자료로 확인'));o.push(el('p','',n.de.d));const q=el('p','s','설명 출처: ');n.de.s.forEach(([t,u],i)=>{const l=el('a','',t);l.href=u;l.target='_blank';l.rel='noopener';q.append(i?', ':'',l)});o.push(q);return o};
 const pick=async(n,fly=true)=>{wsel=null;$('info').hidden=false;$('info').scrollTop=0;if(fly)grow(false);$('ys').replaceChildren();$('sc').replaceChildren();
  crumbs(path(n));
  $('ko').textContent=name(n);$('orig').textContent=n.k&&n.k!=n.n?n.n:'';$('kind').textContent=KIND[n.t];$('kind').style.background=VC[n.t]&&n.t!='lieu'?VC[n.t]:'#6b2540';
