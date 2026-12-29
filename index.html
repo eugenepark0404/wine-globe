@@ -118,12 +118,16 @@ h1{font:700 27px/1.2 "Gowun Batang","Nanum Myeongjo",serif;margin:0 0 12px}
 #x{position:sticky;top:0;float:right;z-index:3;margin:-38px -12px 0 0}#crumb{padding-right:40px}#crumb button{min-height:32px}
 #ys button,#sub button{min-height:44px}#info p,#info dl{font-size:16px}#info p.s{font-size:14px}#info dl{grid-template-columns:78px 1fr}#info dt{word-break:keep-all}}
 @media(hover:none){#tip{display:none}}
+#tabs:has(#tv:not([hidden])){grid-template-columns:repeat(3,1fr)}
+#pics{display:flex;gap:10px;overflow-x:auto;margin-top:14px;align-items:flex-end}#pics:empty{display:none}#pics figure{margin:0;flex:none;max-width:82%}#pics img{display:block;width:auto;height:auto;max-height:240px;max-width:100%;border-radius:8px;background:#fff}#pics figcaption{font-size:12px;color:var(--soft);margin-top:4px;line-height:1.4}
+#info .btn{display:block;margin-top:8px;border-radius:6px;background:#7d2745;color:#fff;font-weight:600;font-size:15px;line-height:1.4;padding:11px 12px;text-align:center;text-decoration:none}
+#line{margin:6px 0 0;padding:0;list-style:none}#line li{padding:8px 0;border-bottom:1px solid #46192b;line-height:1.35}#line small{display:block;color:var(--soft);font-size:13px}
 .chk{display:inline-block;margin:6px 0 2px;padding:2px 8px;border-radius:10px;font-size:12px;line-height:1.5;background:#f3e3c3;color:#5f4100}.chk.ok{background:#dbe9dc;color:#1f4d2a}
 </style></head><body>
 <div id="app">
 <aside id="side"><header><h1 id="ttl">국순당 와인 산지 지구본</h1><button id="back" aria-label="지구본으로 돌아가기">‹</button>
 <input id="q" type="search" placeholder="와인·생산자·산지 검색" aria-label="와인, 생산자, 산지 검색" autocomplete="off" enterkeyhint="search"></header>
-<div id="tabs" role="tablist"><button id="tw" role="tab" aria-selected="true">취급 와인</button><button id="tr" role="tab" aria-selected="false">산지</button></div>
+<div id="tabs" role="tablist"><button id="tw" role="tab" aria-selected="true">취급 와인</button><button id="tr" role="tab" aria-selected="false">산지</button><button id="tv" role="tab" aria-selected="false" hidden>와이너리</button></div>
 <div id="flt"><select id="fc" aria-label="국가"></select><select id="ft" aria-label="타입"></select><button id="fn" hidden></button></div>
 <div id="jump" aria-label="바로 가기"></div>
 <div id="list"></div>
@@ -149,10 +153,10 @@ const VC={gc:'#8a0f2e',pc:'#e0526b',vineyard:'#b23a5a',lieu:'#e2a93b'};
 const SRC={INAO:'INAO 필지 구획','INAO+지적도':'INAO 프리미에 크뤼 구획, 프랑스 지적도(밭 이름)','EU PDO':'EU PDO 목록',AVA:'UC Davis AVA','Wine Australia':'Wine Australia',VinPro:'VinPro',ArcGIS:'ArcGIS Online 공개 레이어',OSM:'OpenStreetMap',geoBoundaries:'geoBoundaries',Census:'미국 인구조사국 카운티 경계'};
 const ORDER=['프랑스','이탈리아','스페인','포르투갈','독일','오스트리아','영국','미국','칠레','아르헨티나','호주','뉴질랜드','남아프리카공화국'];
 const CR=['로버트 파커 (WA)','잰시스 로빈슨 (20점)','제임스 서클링','와인 스펙테이터','비누스','디캔터','젭 더넉','와인 인수지애스트','제프 레브','제인 앤슨','와인 인디펜던트','팔스타프'];let WN=[],PR={},tab='w',only=null,wsel=null;
-// 'shop' = 국순당, 'study' = 와인공부 (지금은 국순당과 같은 내용)
+// 'shop' = 국순당, 'study' = 와인공부 (국순당 내용에 주요 와이너리를 더해 보여 줍니다)
 let mode='shop';try{if(localStorage.getItem('wineMode')=='study')mode='study'}catch{}
 const study=()=>mode=='study',mine=()=>WN,phone=()=>innerWidth<=640;
-const HINT={shop:'와인·생산자·산지 검색',study:'와인·생산자·산지 검색'};
+const HINT={shop:'와인·생산자·산지 검색',study:'와인·와이너리·산지 검색'};
 const pill=()=>$('sb').textContent=$('q').value.trim()||HINT[mode];
 const openS=(typing)=>{$('side').classList.add('open');if(!phone())return;try{if(!history.state?.wineSearch)history.pushState({wineSearch:1},'')}catch{}if(typing){$('q').focus();$('q').select()}};
 const closeS=()=>{if(!$('side').classList.contains('open'))return;$('side').classList.remove('open');$('q').blur();pill();if(phone())try{if(history.state?.wineSearch)history.back()}catch{}};
@@ -233,8 +237,21 @@ const wlist=()=>{const c=$('fc').value,t=$('ft').value;$('fn').hidden=!only;if(o
  const a=WN.filter(w=>(!c||w.cc==c)&&(!t||w.t==t)&&(!only||inside(w.node,only.i)));const g={};for(const w of a)(g[w.p]??=[]).push(w);
  const e=Object.entries(g).sort((x,y)=>PR[x[0]].k.localeCompare(PR[y[0]].k,'ko'));
  $('list').replaceChildren(...(a.length?e.flatMap(([p,ws])=>[el('h3','',PR[p].k+' '+ws.length),...ws.map(w=>wrow(w))]):[el('p','','이 조건에 맞는 취급 와인이 없습니다.')]))};
-const showTab=t=>{tab=t;$('tw').setAttribute('aria-selected',t=='w');$('tr').setAttribute('aria-selected',t=='r');$('flt').hidden=t!='w';$('jump').hidden=t=='w';t=='w'?wlist():tree()};
-$('tw').onclick=()=>{$('q').value='';showTab('w')};$('tr').onclick=()=>{$('q').value='';showTab('r')};
+// 와이너리 (와인공부 전용, wineries.json)
+let VN=[];
+const vrow=v=>{const r=el('div','row'),b=el('button','nm');b.style.paddingLeft='12px';b.append(v.k,el('small','',v.o));b.onclick=()=>pickV(v);r.append(b);return r};
+const vlist=()=>{const g={};for(const v of VN)(g[v.n]??=[]).push(v);$('list').replaceChildren(...(VN.length?Object.entries(g).sort((a,b)=>name(K[a[0]]).localeCompare(name(K[b[0]]),'ko')).flatMap(([i,a])=>[el('h3','',`${name(path(K[i])[0]||K[i])} · ${name(K[i])} ${a.length}`),...a.map(vrow)]):[el('p','','아직 넣은 와이너리가 없습니다.')]))};
+const ext=(t,u,c)=>{const a=el('a',c||'',t);a.href=u;a.target='_blank';a.rel='noopener';return a};
+const pickV=v=>{const n=K[v.n];move(n);wsel=null;mark();$('info').hidden=false;$('info').scrollTop=0;grow(false);crumbs([...path(n),n]);$('ko').textContent=v.k;$('orig').textContent=v.o;$('kind').textContent='와이너리';$('kind').style.background='#6b2540';
+ for(const i of['ys','sc','sub'])$(i).replaceChildren();
+ const pics=el('div');pics.id='pics';pics.append(...(v.im||[]).map(m=>{const f=el('figure'),i=el('img'),c=el('figcaption','',m.t+' · ');i.src=here(m.f);i.alt=m.t;i.loading='lazy';c.append(ext(`사진: ${m.by}, ${m.lic}`,m.u));f.append(i,c);return f}));
+ $('about').replaceChildren(pics,v.v?el('span','chk ok','공식 자료로 확인'):el('span','chk','확인 전 · 공식 자료와 아직 맞춰 보지 않은 설명'),el('p','',v.d));
+ $('dl').replaceChildren(...[['위치',v.l],['설립·소유',v.f]].filter(r=>r[1]).flatMap(r=>[el('dt','',r[0]),el('dd','',r[1])]));
+ const m=[el('h3','','와인 라인업')];for(const [t,ws] of v.w){m.push(el('p','s',t));const u=el('ul');u.id='line';u.append(...ws.map(([k,o,x])=>{const l=el('li','',k);l.append(el('small','',[o,x].filter(Boolean).join(' · ')));return l}));m.push(u)}
+ if(v.h)m.push(ext('공식 홈페이지',v.h,'btn'));m.push(ext('구글에서 사진 보기','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(v.o+' wine'),'btn'));
+ const q=el('p','s','설명 출처: ');v.s.forEach(([t,u],i)=>q.append(i?', ':'',ext(t,u)));m.push(q);$('more').replaceChildren(...m)};
+const showTab=t=>{tab=t;$('tv').hidden=!study();$('tv').setAttribute('aria-selected',t=='v');$('tw').setAttribute('aria-selected',t=='w');$('tr').setAttribute('aria-selected',t=='r');$('flt').hidden=t!='w';$('jump').hidden=t!='r';t=='w'?wlist():t=='v'?vlist():tree()};
+$('tw').onclick=()=>{$('q').value='';showTab('w')};$('tr').onclick=()=>{$('q').value='';showTab('r')};$('tv').onclick=()=>{$('q').value='';showTab('v')};
 $('fc').onchange=$('ft').onchange=()=>{$('q').value='';wlist()};$('fn').onclick=()=>{only=null;wlist()};
 const find=()=>{const raw=$('q').value.trim(),q=fold(raw);if(!q)return showTab(tab);
  const tk=raw.split(/\s+/).map(fold).filter(Boolean),ws=[];
@@ -244,6 +261,7 @@ const find=()=>{const raw=$('q').value.trim(),q=fold(raw);if(!q)return showTab(t
  m.sort((x,y)=>x[0]-y[0]);
  const A=ws.length?[el('h3','','취급 와인 '+ws.length),...ws.slice(0,80).map(([,w])=>wrow(w))]:[],
  B=m.length?[el('h3','','산지·밭 '+m.length),...m.slice(0,40).map(([,n])=>{const r=el('div','row'),b=el('button','nm');b.style.paddingLeft='12px';b.append(name(n),el('i','',KIND[n.t]),el('small','',[n.k&&n.k!=n.n?n.n:'',path(n).map(name).join(' › ')].filter(Boolean).join(' · ')));b.onclick=()=>pick(n);r.append(b);return r})]:[];
+ const vs=study()?VN.filter(v=>v.fk.includes(q)||tk.every(t=>v.fk.includes(t))):[];if(vs.length)A.unshift(el('h3','','와이너리 '+vs.length),...vs.slice(0,20).map(vrow));
  const top=m.length&&m[0][0]<=0&&!(ws.length&&ws[0][0]<=0);
  $('list').replaceChildren(...(A.length||B.length?(top?[...B.slice(0,4),...A,...(B.length>4?[el('h3','','산지·밭 더 보기'),...B.slice(4)]:[])]:[...A,...B]):[el('p','','와인이나 산지 중에 없습니다. 현지어 이름으로도 검색해 보세요.')]));$('list').scrollTop=0};
 $('q').oninput=find;$('q').onkeydown=e=>{if(e.key=='Enter'&&!e.isComposing){if(phone())return $('q').blur();const b=$('list').querySelector('.nm');if(b)b.click()}};
@@ -285,7 +303,7 @@ const pick=async(n,fly=true)=>{wsel=null;$('info').hidden=false;$('info').scroll
  $('dl').replaceChildren(...rows.flatMap(r=>[el('dt','',r[0]),el('dd','',r[1])]));
  const ch=n.ch.slice().sort((a,b)=>(b.a||0)-(a.a||0));$('sub').replaceChildren(...ch.slice(0,18).map(c=>{const b=el('button','',name(c));b.onclick=()=>pick(c);return b}),...(ch.length>18?[el('span','',`외 ${ch.length-18}곳은 산지 목록에 있습니다`)]:[]));
  const ws=mine().filter(w=>inside(w.node,n.i)).sort((a,b)=>(a.node==n.i?0:1)-(b.node==n.i?0:1));
- const m=[];if(ws.length){m.push(el('h3','',`${study()?'이 산지의 와인':'국순당 취급 와인'} ${ws.length}종`),wl(ws.slice(0,8)));if(ws.length>8){const g=el('button','',`${ws.length}종 모두 목록으로 보기`);g.id='go';g.onclick=()=>{only=n;$('fc').value='';$('ft').value='';$('q').value='';showTab('w');openS();$('list').scrollTop=0};m.push(g)}}else m.push(el('p','s','이 산지의 취급 와인은 없습니다.'));$('more').replaceChildren(...m);
+ const m=[],vs=study()?VN.filter(v=>inside(v.n,n.i)):[];if(vs.length){const d=el('div');d.id='wl';d.append(...vs.slice(0,12).map(v=>{const b=el('button','',v.k);b.append(el('small','',v.o));b.onclick=()=>pickV(v);return b}));m.push(el('h3','',`이 산지의 와이너리 ${vs.length}곳`),d)}if(ws.length){m.push(el('h3','',`${study()?'이 산지의 와인':'국순당 취급 와인'} ${ws.length}종`),wl(ws.slice(0,8)));if(ws.length>8){const g=el('button','',`${ws.length}종 모두 목록으로 보기`);g.id='go';g.onclick=()=>{only=n;$('fc').value='';$('ft').value='';$('q').value='';showTab('w');openS();$('list').scrollTop=0};m.push(g)}}else m.push(el('p','s','이 산지의 취급 와인은 없습니다.'));$('more').replaceChildren(...m);
  document.querySelectorAll('.row.on').forEach(r=>r.classList.remove('on'));
  if(tab=='r'&&!$('q').value){for(const p of path(n))if(p.dom)p.dom.open(true);const r=n.dom?.firstChild;if(r){r.classList.add('on');r.scrollIntoView({block:'nearest'})}}
  move(n,fly)};
@@ -309,12 +327,12 @@ for(const e of['pointerdown','wheel','keydown'])addEventListener(e,()=>spin=fals
 // boot
 let labels=()=>{};
 const start=async()=>{try{
- const [ns,gs,gc,gr,ww,pp,rr]=await Promise.all(['nodes.json','groups.json','geo-c.json','geo-r.json','wines.json','producers.json','regions.json'].map(json));N=ns;GR=gs;for(const n of N){K[n.i]=n;n.ch=[]}
+ const [ns,gs,gc,gr,ww,pp,rr,vv]=await Promise.all(['nodes.json','groups.json','geo-c.json','geo-r.json','wines.json','producers.json','regions.json','wineries.json'].map(json));N=ns;GR=gs;for(const n of N){K[n.i]=n;n.ch=[]}
  for(const n of N){if(K[n.p])K[n.p].ch.push(n);n.fk=fold(n.k||'');n.fn=fold(n.n)}
  const cnt=n=>n.all=n.ch.reduce((s,c)=>s+1+cnt(c),0);
  roots=N.filter(n=>n.p==null);roots.forEach((r,ri)=>{cnt(r);const go=(n,d)=>n.ch.forEach((c,i)=>{c.col=VC[c.t]||PAL[(i+(d?n.i:ri))%PAL.length];go(c,d+1)});go(r,0)});
  const oi=n=>{const i=ORDER.indexOf(n.k);return i<0?99:i};roots.sort((a,b)=>oi(a)-oi(b)||a.k.localeCompare(b.k,'ko'));
- for(const x of rr)if(K[x.i])K[x.i].de=x;for(const p of pp)PR[p.i]=p;WN=ww;for(const w of WN){const n=K[w.node],p=PR[w.p],ps=[...path(n),n];w.cc=name(ps[0]);w.fk=fold(w.k);w.fo=fold(w.o);w.hk=fold(w.k.replace(/^(샤[또토]|도멘|메종)\s*/,''));w.ho=fold(w.o.replace(/^(Château|Domaine|Maison)\s+/,''));w.f=[w.k,w.o,p.k,p.o,w.a||'',w.t,...ps.flatMap(x=>[x.k||'',x.n]),...(w.h||[]),...w.v.flatMap(v=>[v.y,v.b||''])].map(fold).join('|')}
+ VN=vv.filter(v=>K[v.n]);for(const v of VN)v.fk=[v.k,v.o,v.a||''].map(fold).join('|');for(const x of rr)if(K[x.i])K[x.i].de=x;for(const p of pp)PR[p.i]=p;WN=ww;for(const w of WN){const n=K[w.node],p=PR[w.p],ps=[...path(n),n];w.cc=name(ps[0]);w.fk=fold(w.k);w.fo=fold(w.o);w.hk=fold(w.k.replace(/^(샤[또토]|도멘|메종)\s*/,''));w.ho=fold(w.o.replace(/^(Château|Domaine|Maison)\s+/,''));w.f=[w.k,w.o,p.k,p.o,w.a||'',w.t,...ps.flatMap(x=>[x.k||'',x.n]),...(w.h||[]),...w.v.flatMap(v=>[v.y,v.b||''])].map(fold).join('|')}
  const opt=(s,h,a)=>s.append(...[['',h],...a.map(x=>[x,x])].map(([v,t])=>{const o=el('option','',t);o.value=v;return o}));opt($('fc'),'모든 국가',ORDER.filter(c=>WN.some(w=>w.cc==c)));opt($('ft'),'모든 타입',[...new Set(WN.map(w=>w.t))]);
  const rk={country:0,region:1,sub:2,aoc:3,pt:3,gc:4,denom:5,pc:5,vineyard:5,lieu:6};
  const put=()=>{map.getSource('c').setData(fc(feats(gc,1e4)));map.getSource('r').setData(fc(feats(gr,1e4)));loaded.c=loaded.r=1};
