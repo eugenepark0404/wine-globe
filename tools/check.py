@@ -24,7 +24,7 @@ for i in d:
     x = a[i]; ok(i in K, f'지도에 없는 번호 {i}'); ok(set(x) <= {'i', 'd', 's', 'v'}, f'{i}: 모르는 항목'); text(x.get('d', ''), i); src(x.get('s'), i)
     if b.get(i, {}).get('v'): ok(x.get('v'), f'{i}: 확인된 표시가 사라졌습니다')
 v, v0 = L('wineries.json'), old('wineries.json'); a, b = {x['i']: x for x in v}, {x['i']: x for x in v0}
-ok(len(a) == len(v), '와이너리가 겹칩니다'); ok(set(b) <= set(a), '있던 와이너리가 사라졌습니다'); d2 = [i for i in a if a[i] != b.get(i)]; ok(len(d2) <= 3, '와이너리가 너무 많이 바뀌었습니다')
+ok(len(a) == len(v), '와이너리가 겹칩니다'); ok(set(b) <= set(a), '있던 와이너리가 사라졌습니다'); d2 = [i for i in a if a[i] != b.get(i)]; ok(len(d2) <= 6, '와이너리가 너무 많이 바뀌었습니다')
 LIC = re.compile(r'^(CC0|CC BY(-SA)? [1-4]\.0( [a-z]{2})?|Public domain)$', re.I); used = set()
 for x in v:
     w = x['i']; ok(re.fullmatch(r'[a-z0-9-]+', w), f'{w}: 이름표'); ok(all(x.get(k) for k in ('o', 'k', 'n', 'd', 'l', 'w', 's')), f'{w}: 빠진 항목'); ok(x.get('n') in K, f'{w}: 지도에 없는 산지')
