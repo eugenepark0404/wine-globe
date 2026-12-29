@@ -274,7 +274,9 @@ const pickWine=(w,vi=0,fly=true)=>{const n=K[w.node],v=w.v[vi],p=PR[w.p];if(fly|
 const wl=a=>{const d=el('div');d.id='wl';d.append(...a.map(w=>{const b=el('button','',w.k);b.append(el('small','',[...new Set(w.v.map(v=>v.y).filter(Boolean))].join(', ')||w.o));b.onclick=()=>pickWine(w);return b}));return d};
 const mark=()=>{document.querySelectorAll('#list .row.on').forEach(r=>r.classList.remove('on'));const r=wsel&&$('list').querySelector(`[data-w="${wsel.i}"]`);if(r){r.classList.add('on');r.scrollIntoView({block:'nearest'})}};
 // 산지·마을 설명. 밭이나 세부 명칭처럼 따로 쓴 설명이 없으면 속한 마을·산지의 설명을 보여 줍니다.
-const about=n=>{let a=n;while(a&&!a.de)a=K[a.p];if(!a)return[];const o=[];if(a!=n)o.push(el('h3','',`${name(a)} · 이곳이 속한 ${a.t=='country'?'나라':a.t=='region'||a.t=='sub'?'산지':'마을·산지'}`));o.push(a.de.v?el('span','chk ok','공식 자료로 확인'):el('span','chk','확인 전 · 공식 자료와 아직 맞춰 보지 않은 설명'));o.push(el('p','',a.de.d));const q=el('p','s','설명 출처: ');a.de.s.forEach(([t,u],i)=>{const l=el('a','',t);l.href=u;l.target='_blank';l.rel='noopener';q.append(i?', ':'',l)});o.push(q);return o};
+// 설명이 없는 바롤로 MGA는 그 밭이 있는 마을(코무네)의 설명을 보여 줍니다.
+const vil=n=>{const m=/^MGA.*· ([^,]+)/.exec(n.o||''),p=m&&K[n.p];return p&&p.ch.find(c=>c.de&&c.n==`${p.n} del Comune di ${m[1]}`)};
+const about=n=>{let a=n;while(a&&!a.de)a=vil(a)||K[a.p];if(!a)return[];const o=[];if(a!=n)o.push(el('h3','',`${name(a)} · 이곳이 속한 ${a.t=='country'?'나라':a.t=='region'||a.t=='sub'?'산지':'마을·산지'}`));o.push(a.de.v?el('span','chk ok','공식 자료로 확인'):el('span','chk','확인 전 · 공식 자료와 아직 맞춰 보지 않은 설명'));o.push(el('p','',a.de.d));const q=el('p','s','설명 출처: ');a.de.s.forEach(([t,u],i)=>{const l=el('a','',t);l.href=u;l.target='_blank';l.rel='noopener';q.append(i?', ':'',l)});o.push(q);return o};
 const pick=async(n,fly=true)=>{wsel=null;$('info').hidden=false;$('info').scrollTop=0;if(fly)grow(false);$('ys').replaceChildren();$('sc').replaceChildren();
  crumbs(path(n));
  $('ko').textContent=name(n);$('orig').textContent=n.k&&n.k!=n.n?n.n:'';$('kind').textContent=KIND[n.t];$('kind').style.background=VC[n.t]&&n.t!='lieu'?VC[n.t]:'#6b2540';
