@@ -35,6 +35,7 @@ h1{font:700 27px/1.2 "Gowun Batang","Nanum Myeongjo",serif;margin:0 0 12px}
 #flt[hidden]{display:none}
 #flt select{flex:1;height:42px;border-radius:6px;border:1px solid var(--line);background:var(--deep);color:inherit;font:inherit;font-size:15px;padding:0 8px}
 #fn{width:100%;min-height:40px;border-radius:6px;background:#7d2745;font-size:14px;padding:6px 10px}
+.vf .ar{display:inline-block;width:22px;color:var(--soft)}.vf .ko{padding-left:22px}
 #list h3{font-size:14px;font-weight:600;color:var(--soft);margin:14px 12px 4px}
 #layers label[hidden]{display:none}#jump[hidden]{display:none}#jump{display:flex;gap:6px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:none}
 #jump button{flex:none;min-height:36px;padding:0 12px;border-radius:18px;background:#46192b;font-size:14px}
@@ -247,7 +248,16 @@ const wlist=()=>{const c=$('fc').value,t=$('ft').value;$('fn').hidden=!only;if(o
 // 와이너리 (와인공부 전용, wineries.json)
 let VN=[];
 const vrow=v=>{const r=el('div','row'),b=el('button','nm');b.style.paddingLeft='12px';b.append(v.o,...(v.g?[' ',el('em','gr',v.g)]:[]),sk(v.kr),el('small','',[v.r||'',v.m&&!v.m.includes(v.n)?'주력 '+v.m.map(i=>name(K[i])+(kn(K[i])?` (${kn(K[i]).replace(/\(.*/,'')})`:'')).join(', '):''].filter(Boolean).join(' · ')));b.onclick=()=>pickV(v);r.append(b);return r};
-const vlist=()=>{const g={};for(const v of VN)(g[v.n]??=[]).push(v);$('list').replaceChildren(...(VN.length?Object.entries(g).sort((a,b)=>a[0]-b[0]).flatMap(([i,a])=>[hk(`${name(path(K[i])[1]||path(K[i])[0]||K[i])} · ${name(K[i])} ${a.length}`,[kn(path(K[i])[1]||path(K[i])[0]||K[i]),kn(K[i])].filter(Boolean).join(' · ')),...a.map(vrow)]):[el('p','','아직 넣은 와이너리가 없습니다.')]))};
+// 나라 › 지역 › 마을 순으로 접고 펴는 목록 (연 곳은 vopen 에 기억)
+const vopen=new Set();
+const vfold=(id,n,cnt,kids)=>{const d=el('div'),r=el('div','row'),b=el('button','nm vf'),t=el('span','ar','▸');b.append(t,name(n),el('i','',`${cnt}곳`),sk(kn(n)));r.append(b);d.append(r);let k=null;
+ const set=on=>{if(on&&!k){k=el('div','kids');k.append(...kids());d.append(k)}if(k)k.hidden=!on;t.textContent=on?'▾':'▸';b.setAttribute('aria-expanded',on);on?vopen.add(id):vopen.delete(id)};
+ b.onclick=()=>set(!vopen.has(id));set(vopen.has(id));return d};
+const vgroup=(a,f)=>{const m=new Map();for(const v of a){const i=f(v);m.has(i)?m.get(i).push(v):m.set(i,[v])}return[...m].sort((x,y)=>x[0]-y[0])};
+const vtown=a=>{const g=vgroup(a,v=>v.n);if(a.length>25&&g.length>1)return g.map(([i,x])=>vfold('n'+i,K[i],x.length,()=>x.map(vrow)));
+ return g.flatMap(([i,x])=>g.length>1?[hk(`${name(K[i])} ${x.length}`,kn(K[i])),...x.map(vrow)]:x.map(vrow))};
+const vlist=()=>{const up=(v,d)=>{const p=[...path(K[v.n]),K[v.n]];return(p[d]||p[p.length-1]).i};
+ $('list').replaceChildren(...(VN.length?vgroup(VN,v=>up(v,0)).map(([c,a])=>vfold('c'+c,K[c],a.length,()=>vgroup(a,v=>up(v,1)).sort((x,y)=>(x[0]==c)-(y[0]==c)).flatMap(([i,x])=>i==c?[hk('여러 지역 '+x.length),...x.map(vrow)]:[vfold('r'+i,K[i],x.length,()=>vtown(x))]))):[el('p','','아직 넣은 와이너리가 없습니다.')]))};
 const ext=(t,u,c)=>{const a=el('a',c||'',t);a.href=u;a.target='_blank';a.rel='noopener';return a};
 const pickV=v=>{const n=K[v.n];move(n,!v.c);if(v.c){map.getSource('pin').setData({type:'Point',coordinates:v.c});map.flyTo({center:v.c,zoom:Math.max(13.2,Math.min(map.getZoom(),16)),padding:phone()?{top:140,bottom:Math.round(innerHeight*.5)+20,left:24,right:24}:{top:50,bottom:80,left:40,right:innerWidth>1100?400:40},duration:2200})}wsel=null;mark();$('info').hidden=false;$('info').scrollTop=0;grow(false);crumbs([...path(n),n]);$('ko').textContent=v.o;if(v.g)$('ko').append(' ',el('em','gr',v.g));$('orig').textContent=v.kr||'';$('kind').textContent=v.r?'와이너리 · '+v.r:'와이너리';$('kind').style.background='#6b2540';
  for(const i of['ys','sc','sub'])$(i).replaceChildren();
