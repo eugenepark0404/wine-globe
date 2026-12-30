@@ -28,7 +28,7 @@ button{cursor:pointer;background:none;border:0}
 h1{font:700 27px/1.2 "Gowun Batang","Nanum Myeongjo",serif;margin:0 0 12px}
 #q{width:100%;height:46px;border-radius:6px;border:1px solid var(--line);background:var(--deep);padding:0 14px;font-size:16px}
 #q::placeholder{color:#b1908f}
-#tabs{display:grid;grid-template-columns:1fr 1fr;margin:0 20px 10px;border-radius:6px;background:var(--deep);padding:3px}
+#tabs{display:grid;grid-template-columns:repeat(3,1fr);margin:0 20px 10px;border-radius:6px;background:var(--deep);padding:3px}
 #tabs button{height:40px;border-radius:5px;color:var(--soft);font-weight:600;font-size:15px}
 #tabs [aria-selected=true]{background:#7d2745;color:#fff}
 #flt{display:flex;flex-wrap:wrap;gap:6px;padding:0 20px 10px}
@@ -118,7 +118,8 @@ h1{font:700 27px/1.2 "Gowun Batang","Nanum Myeongjo",serif;margin:0 0 12px}
 #x{position:sticky;top:0;float:right;z-index:3;margin:-38px -12px 0 0}#crumb{padding-right:40px}#crumb button{min-height:32px}
 #ys button,#sub button{min-height:44px}#info p,#info dl{font-size:16px}#info p.s{font-size:14px}#info dl{grid-template-columns:78px 1fr}#info dt{word-break:keep-all}}
 @media(hover:none){#tip{display:none}}
-#tabs:has(#tv:not([hidden])){grid-template-columns:repeat(3,1fr)}
+#tabs:has(#tv:not([hidden])){grid-template-columns:repeat(4,1fr)}#tabs button{padding:0 2px;white-space:nowrap}
+#req{padding:14px 12px;display:grid;gap:14px}#req p{margin:0;font-size:15px;line-height:1.55;color:var(--soft)}#req label{display:grid;gap:6px;font-size:15px;font-weight:600}#req select,#req textarea,#req input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:8px;background:var(--deep);color:inherit;font:inherit;font-weight:400;font-size:16px;padding:12px}#req select{height:50px;padding:0 12px}#req textarea{min-height:140px;resize:vertical;line-height:1.5}#req button{min-height:50px;border-radius:8px;background:#7d2745;color:#fff;font-weight:600;font-size:16px}#req button:disabled{opacity:.6}#req .msg{color:#ffd98a}#req .msg:empty{display:none}#req a{color:#ffd98a}
 #pics{display:flex;gap:10px;overflow-x:auto;margin-top:14px;align-items:flex-end}#pics:empty{display:none}#pics figure{margin:0;flex:none;max-width:82%}#pics img{display:block;width:auto;height:auto;max-height:240px;max-width:100%;border-radius:8px;background:#fff}#pics figcaption{font-size:12px;color:var(--soft);margin-top:4px;line-height:1.4}
 #info .btn{display:block;margin-top:8px;border-radius:6px;background:#7d2745;color:#fff;font-weight:600;font-size:15px;line-height:1.4;padding:11px 12px;text-align:center;text-decoration:none}
 #line{margin:6px 0 0;padding:0;list-style:none}#line li{padding:8px 0;border-bottom:1px solid #46192b;line-height:1.35}#line small{display:block;color:var(--soft);font-size:13px}#line button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}#line button::after{content:'밭 보기';float:right;color:#f0b9c6;font-size:12px;margin-top:3px}
@@ -130,7 +131,7 @@ small.ko{display:block;color:#ecd3c8!important;font-weight:400;font-size:13px;li
 <div id="app">
 <aside id="side"><header><h1 id="ttl">국순당 와인 산지 지구본</h1><button id="back" aria-label="지구본으로 돌아가기">‹</button>
 <input id="q" type="search" placeholder="와인·생산자·산지 검색" aria-label="와인, 생산자, 산지 검색" autocomplete="off" enterkeyhint="search"></header>
-<div id="tabs" role="tablist"><button id="tw" role="tab" aria-selected="true">취급 와인</button><button id="tr" role="tab" aria-selected="false">산지</button><button id="tv" role="tab" aria-selected="false" hidden>와이너리</button></div>
+<div id="tabs" role="tablist"><button id="tw" role="tab" aria-selected="true">취급 와인</button><button id="tr" role="tab" aria-selected="false">산지</button><button id="tv" role="tab" aria-selected="false" hidden>와이너리</button><button id="tq" role="tab" aria-selected="false">요청</button></div>
 <div id="flt"><select id="fc" aria-label="국가"></select><select id="ft" aria-label="타입"></select><button id="fn" hidden></button></div>
 <div id="jump" aria-label="바로 가기"></div>
 <div id="list"></div>
@@ -256,8 +257,20 @@ const pickV=v=>{const n=K[v.n];move(n,!v.c);if(v.c){map.getSource('pin').setData
  const m=[el('h3','','와인 라인업')];for(const [t,ws,mv] of v.w){const h=el('p',v.m?'vg':'s',t);if(mv)h.append(el('span','mv','주력 마을'));h.append(sk(gk(t)));m.push(h);const u=el('ul');u.id='line';u.append(...ws.map(([k,o,x,i])=>{const l=el('li'),t=K[i]?el('button','',o||k):l;if(t==l)l.append(o||k);else{t.onclick=()=>pick(K[i]);l.append(t)}t.append(sk(o&&k!=o?k:''));if(x)t.append(el('small','',x));return l}));m.push(u)}
  if(v.h)m.push(ext('공식 홈페이지',v.h,'btn'));m.push(ext('구글에서 사진 보기','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(v.o+' wine'),'btn'));
  const q=el('p','s','설명 출처: ');v.s.forEach(([t,u],i)=>q.append(i?', ':'',ext(t,u)));m.push(q);$('more').replaceChildren(...m)};
-const showTab=t=>{tab=t;$('tv').hidden=!study();$('tv').setAttribute('aria-selected',t=='v');$('tw').setAttribute('aria-selected',t=='w');$('tr').setAttribute('aria-selected',t=='r');$('flt').hidden=t!='w';$('jump').hidden=t!='r';t=='w'?wlist():t=='v'?vlist():tree()};
-$('tw').onclick=()=>{$('q').value='';showTab('w')};$('tr').onclick=()=>{$('q').value='';showTab('r')};$('tv').onclick=()=>{$('q').value='';showTab('v')};
+// 요청 탭: 적은 글을 구글 설문지로 보냅니다
+const RQ={id:'1FAIpQLSdbnlDnGrQWQG8iKKHg_25UvkwibD0fllhJFTIF17V33JWtyA',kind:'entry.1890068887',text:'entry.454232507',who:'entry.1500274052'},DR={kind:'',text:'',who:''};
+const reqs=()=>{const f=el('form');f.id='req';const F=(k,t,e)=>{const l=el('label','',t);e.value=DR[k]||e.value;e.oninput=()=>DR[k]=e.value;l.append(e);return e._l=l,e};
+ const s=el('select');s.append(...['와이너리 추가','와인 추가','산지·밭 추가','틀린 내용 고치기','기능 제안','기타'].map(x=>el('option','',x)));const k=F('kind','무엇에 대한 요청인가요?',s);
+ const a=el('textarea');a.maxLength=1000;a.required=true;a.placeholder='예: 뉴질랜드 와이너리 Felton Road도 추가해 주세요.';const b=F('text','내용',a);
+ const w=el('input');w.maxLength=40;w.autocomplete='off';const c=F('who','이름이나 별명 (안 적어도 됩니다)',w);
+ const g=el('button','','요청 보내기'),m=el('p','msg');g.type='submit';m.setAttribute('role','status');
+ f.append(el('p','','앱에 넣었으면 하는 와이너리, 와인, 산지나 고칠 점을 적어 주세요. 만든 사람에게 바로 전달됩니다. 전화번호 같은 개인정보는 적지 마세요.'),k._l,b._l,c._l,g,m);
+ f.onsubmit=async e=>{e.preventDefault();const t=b.value.trim();if(t.length<2){m.textContent='내용을 적어 주세요.';b.focus();return}g.disabled=true;m.textContent='보내는 중입니다.';
+  const u='https://docs.google.com/forms/d/e/'+RQ.id+'/';try{await fetch(u+'formResponse',{method:'POST',mode:'no-cors',body:new URLSearchParams({[RQ.kind]:k.value,[RQ.text]:t,[RQ.who]:c.value.trim()})});DR.text=b.value='';m.textContent='요청을 보냈습니다. 고맙습니다.'}
+  catch{m.replaceChildren('여기서는 바로 보낼 수 없습니다. 적은 글은 그대로 있으니 ',ext('요청 양식을 열어',u+'viewform'),' 붙여 넣거나 잠시 뒤 다시 눌러 주세요.')}g.disabled=false};
+ $('list').replaceChildren(f)};
+const showTab=t=>{tab=t;$('tv').hidden=!study();$('tv').setAttribute('aria-selected',t=='v');$('tw').setAttribute('aria-selected',t=='w');$('tr').setAttribute('aria-selected',t=='r');$('tq').setAttribute('aria-selected',t=='q');$('flt').hidden=t!='w';$('jump').hidden=t!='r';t=='w'?wlist():t=='v'?vlist():t=='q'?reqs():tree()};
+$('tw').onclick=()=>{$('q').value='';showTab('w')};$('tr').onclick=()=>{$('q').value='';showTab('r')};$('tv').onclick=()=>{$('q').value='';showTab('v')};$('tq').onclick=()=>{$('q').value='';showTab('q')};
 $('fc').onchange=$('ft').onchange=()=>{$('q').value='';wlist()};$('fn').onclick=()=>{only=null;wlist()};
 const find=()=>{const raw=$('q').value.trim(),q=fold(raw);if(!q)return showTab(tab);
  const tk=raw.split(/\s+/).map(fold).filter(Boolean),ws=[];
