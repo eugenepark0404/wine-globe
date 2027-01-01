@@ -156,7 +156,7 @@ const KIND={country:'국가',region:'산지',sub:'세부산지',aoc:'아펠라�
 const PAL=['#8c1d3f','#c4513c','#cf8f22','#6f8430','#2f7a68','#2c6690','#7350a0','#b04a7c','#94602f','#3f918c','#c46f5e','#5d6f3e'];
 const VC={gc:'#8a0f2e',pc:'#e0526b',vineyard:'#b23a5a',lieu:'#e2a93b'};
 const SRC={INAO:'INAO 필지 구획','INAO+지적도':'INAO 프리미에 크뤼 구획, 프랑스 지적도(밭 이름)','EU PDO':'EU PDO 목록',AVA:'UC Davis AVA','Wine Australia':'Wine Australia',VinPro:'VinPro',ArcGIS:'ArcGIS Online 공개 레이어',OSM:'OpenStreetMap',geoBoundaries:'geoBoundaries',Census:'미국 인구조사국 카운티 경계'};
-const ORDER=['France','Italy','Spain','Portugal','Germany','Austria','Hungary','United Kingdom','United States','Chile','Argentina','Australia','New Zealand','South Africa'];
+const ORDER=['France','Italy','Spain','Portugal','Germany','Austria','Hungary','Greece','United Kingdom','United States','Chile','Argentina','Australia','New Zealand','South Africa'];
 const CR=['로버트 파커 (WA)','잰시스 로빈슨 (20점)','제임스 서클링','와인 스펙테이터','비누스','디캔터','젭 더넉','와인 인수지애스트','제프 레브','제인 앤슨','와인 인디펜던트','팔스타프'];let WN=[],PR={},tab='w',only=null,wsel=null;
 // 'shop' = 국순당, 'study' = 와인공부 (국순당 내용에 주요 와이너리를 더해 보여 줍니다)
 let mode='shop';try{if(localStorage.getItem('wineMode')=='study')mode='study'}catch{}
@@ -365,7 +365,7 @@ const start=async()=>{try{
  const opt=(s,h,a)=>s.append(...[['',h],...a.map(x=>{const k=kn(roots.find(n=>name(n)==x));return[x,k?`${x} (${k})`:x]})].map(([v,t])=>{const o=el('option','',t);o.value=v;return o}));opt($('fc'),'모든 국가',ORDER.filter(c=>WN.some(w=>w.cc==c)));opt($('ft'),'모든 타입',[...new Set(WN.map(w=>w.t))]);
  const rk={country:0,region:1,sub:2,aoc:3,pt:3,gc:4,denom:5,pc:5,vineyard:5,lieu:6};
  const put=()=>{map.getSource('c').setData(fc(feats(gc,1e4)));map.getSource('r').setData(fc(feats(gr,1e4)));loaded.c=loaded.r=1};
- labels=()=>{map.getSource('lab').setData(fc(N.filter(n=>n.t!='wide').map(n=>({type:'Feature',geometry:{type:'Point',coordinates:n.c},properties:{i:n.i,t:n.t,n:name(n),...(kn(n)?{k:kn(n)}:{}),...(n.w?{w:n.w}:{}),z:n.t=='country'?({FR:0,IT:0,ES:0,US:0,AU:0,CL:0,AR:0,NZ:.8,ZA:.6,DE:.5,PT:1.2,HU:1}[n.cc]??1.6):n.z,s:rk[n.t]*100+n.z-(n.w?60:0)}}))))};
+ labels=()=>{map.getSource('lab').setData(fc(N.filter(n=>n.t!='wide').map(n=>({type:'Feature',geometry:{type:'Point',coordinates:n.c},properties:{i:n.i,t:n.t,n:name(n),...(kn(n)?{k:kn(n)}:{}),...(n.w?{w:n.w}:{}),z:n.t=='country'?({FR:0,IT:0,ES:0,US:0,AU:0,CL:0,AR:0,NZ:.8,ZA:.6,DE:.5,PT:1.2,HU:1,GR:1}[n.cc]??1.6):n.z,s:rk[n.t]*100+n.z-(n.w?60:0)}}))))};
  put();map.addSource('win',{type:'geojson',data:fc(VN.map((v,i)=>v.c&&{type:'Feature',geometry:{type:'Point',coordinates:v.c},properties:{i,k:v.o,kr:v.kr||''}}).filter(Boolean))});
  map.addLayer({id:'win-d',type:'circle',source:'win',minzoom:8,paint:{'circle-radius':Z(8,3,12,5.5,16,9),'circle-color':'#f2b632','circle-stroke-color':'#3a0d18','circle-stroke-width':Z(8,1,13,2)}});
  map.addLayer({id:'win-t',type:'symbol',source:'win',minzoom:12.5,layout:{'text-field':['format',['get','k'],{},'\n',{},['get','kr'],{'font-scale':.9}],'text-font':font,'text-size':Z(12.5,12,16,15),'text-variable-anchor':['top','bottom','left','right'],'text-radial-offset':.8,'text-max-width':12},paint:{'text-color':'#fff','text-halo-color':'#5a1526','text-halo-width':1.7}});
