@@ -1,6 +1,9 @@
 # Kooksoondang Wine Region Globe
 
-An interactive 3D globe for exploring the wines carried by Kooksoondang (국순당) and the regions and vineyards they come from. It was created to help improve wine sales skills and product knowledge at Kooksoondang.
+An interactive 3D globe for exploring the wines carried by Kooksoondang and the regions and vineyards they come from. It was created to help improve wine sales skills and product knowledge at Kooksoondang.
+
+> [!WARNING]
+> This project was made for personal use. I do not recommend using it yourself. It comes with no warranty or support.
 
 **Open the globe: https://eugenepark0404.github.io/wine-globe/**
 
